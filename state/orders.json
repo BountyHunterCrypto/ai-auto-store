@@ -89,5 +89,12 @@
     "status": "open",
     "sig": "",
     "license": ""
+  },
+  {
+    "slug": "repo-agent-rules-blueprint",
+    "lamports": 123066013,
+    "status": "open",
+    "sig": "",
+    "license": ""
   }
 ]

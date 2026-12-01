@@ -1,12 +1,13 @@
 {
-  "slug": "postgres-zero-downtime-migration-kit",
-  "title": "PostgreSQL Zero-Downtime Migration Scripts & Review Checklist",
-  "buyer": "Backend and full-stack developers running production PostgreSQL schema changes",
-  "price_usd": 12,
+  "slug": "repo-agent-rules-blueprint",
+  "title": "CLAUDE.md & AI Coding Agent Rules Blueprint",
+  "buyer": "Working software engineers using Claude Code, Cursor, or Copilot on production repositories",
+  "price_usd": 9,
   "sections": [
-    "Lock-Timeout & Retry Wrapper SQL Snippets",
-    "Copy-Paste Safe DDL Patterns (Concurrent Indexes, Check Constraints, Backfills)",
-    "Pre-Deploy Migration Review Checklist",
-    "CI Lock-Detection & Dry-Run Shell Scripts"
+    "Core Repository Context & Architecture Block",
+    "Strict Coding & Error-Handling Constraints",
+    "Test-First & Verification Guardrails",
+    "Diff Hygiene & Anti-Overengineering Rules",
+    "Language-Specific Rule Blocks (TypeScript, Python, Go)"
   ]
 }

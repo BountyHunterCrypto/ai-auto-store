@@ -63,5 +63,10 @@
     "slug": "postgres-zero-downtime-migration-kit",
     "title": "PostgreSQL Zero-Downtime Migration Scripts & Review Checklist",
     "price_usd": 12
+  },
+  {
+    "slug": "repo-agent-rules-blueprint",
+    "title": "CLAUDE.md & AI Coding Agent Rules Blueprint",
+    "price_usd": 9
   }
 ]

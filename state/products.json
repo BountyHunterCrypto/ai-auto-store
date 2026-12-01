@@ -33,5 +33,10 @@
     "slug": "git-hook-guardrails-pack",
     "title": "Git Hook Guardrails Pack: 5 Drop-In Shell Hooks",
     "price_usd": 9
+  },
+  {
+    "slug": "git-hook-guardrails-kit",
+    "title": "Git Hook Guardrails Kit",
+    "price_usd": 9
   }
 ]

@@ -1,13 +1,14 @@
 {
-  "slug": "git-hook-guardrails-pack",
-  "title": "Git Hook Guardrails Pack: 5 Drop-In Shell Hooks",
-  "buyer": "Working developer maintaining a Git repo who wants safety checks without adopting a framework",
+  "slug": "git-hook-guardrails-kit",
+  "title": "Git Hook Guardrails Kit",
+  "buyer": "Working developer who wants local Git safety checks without adopting a framework",
   "price_usd": 9,
   "sections": [
-    "pre-commit secret scanner",
-    "lint-staged shell hook",
-    "conventional commit-msg validator",
-    "pre-push test runner",
-    "one-command install script and README"
+    "README.md with install, customization, bypass, and rollback instructions",
+    "pre-commit hook for secrets, large files, merge markers, and debug statements",
+    "commit-msg hook for Conventional Commits validation",
+    "pre-push hook for lint/test commands with stack-specific examples",
+    "install.sh for raw .git/hooks plus Husky-compatible setup notes",
+    "config examples for Node, Python, Go, and generic shell projects"
   ]
 }

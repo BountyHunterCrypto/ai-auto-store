@@ -26,7 +26,7 @@ by_slug = {o["slug"]: o for o in orders}
 for i, p in enumerate(prods):
     if p["slug"] not in by_slug:
         by_slug[p["slug"]] = {"slug": p["slug"],
-                              "lamports": int(round(float(p["price_usd"]) * per_usd * 1e9)) + i,
+                              "lamports": int(round(float(p["price_usd"]) * per_usd * 1e9)) + i + 1,
                               "status": "open", "sig": "", "license": ""}
 orders = list(by_slug.values())
 

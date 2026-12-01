@@ -98,5 +98,10 @@
     "slug": "http-tls-debug-shell-snippets",
     "title": "HTTP, TLS & Webhook Debugging Shell Snippets (.sh)",
     "price_usd": 9
+  },
+  {
+    "slug": "minimal-cli-dotfiles-bundle",
+    "title": "Minimalist Developer Dotfiles Bundle (Single-File .sh Installer)",
+    "price_usd": 9
   }
 ]

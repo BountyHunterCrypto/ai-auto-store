@@ -1,14 +1,14 @@
 {
-  "slug": "http-tls-debug-shell-snippets",
-  "title": "HTTP, TLS & Webhook Debugging Shell Snippets (.sh)",
-  "buyer": "Working backend, full-stack, and DevOps developers who regularly debug APIs, SSL certificates, CORS issues, and webhook payloads from the terminal",
+  "slug": "minimal-cli-dotfiles-bundle",
+  "title": "Minimalist Developer Dotfiles Bundle (Single-File .sh Installer)",
+  "buyer": "Working software engineer setting up macOS or Linux dev machines without framework bloat",
   "price_usd": 9,
   "sections": [
-    "DNS, TCP, TLS & TTFB Timing Breakdown Wrapper (curl-trace)",
-    "SSL/TLS Certificate Chain, Expiry & SAN Inspector (cert-check)",
-    "CORS Preflight & Response Header Diffing Function (cors-check)",
-    "Retry, Rate-Limit & Status-Code Burst Tester (http-probe)",
-    "Zero-Dependency Local Webhook & Request Echo Listener (webhook-echo)",
-    "JSON Payload Pretty-Print, Auth Header Masking & Safe History Logging"
+    "Safe Idempotent Backup & Install Runner",
+    "Power-User Readline Config (~/.inputrc)",
+    "Tuned Ripgrep & EditorConfig Defaults (~/.ripgreprc, ~/.editorconfig)",
+    "Ergonomic Git CLI Diff & Rebase Settings (~/.gitconfig-dev)",
+    "Cross-Shell History, Less Pager & PATH Hygiene (~/.dev_profile.sh)",
+    "One-Command Rollback & Uninstall Flag (--restore)"
   ]
 }

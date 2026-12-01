@@ -110,5 +110,12 @@
     "status": "open",
     "sig": "",
     "license": ""
+  },
+  {
+    "slug": "hardened-ssh-cli-config",
+    "lamports": 123318017,
+    "status": "open",
+    "sig": "",
+    "license": ""
   }
 ]

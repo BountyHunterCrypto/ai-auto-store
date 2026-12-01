@@ -1,14 +1,15 @@
 {
-  "slug": "backend-pr-review-checklist",
-  "title": "Backend & API Pull Request Review Checklist (.md)",
-  "buyer": "Working backend and full-stack developers who review team PRs and want to catch production bugs, security flaws, and performance traps fast",
+  "slug": "hardened-ssh-cli-config",
+  "title": "Hardened Developer SSH Config Blueprint (~/.ssh/config)",
+  "buyer": "Working backend, DevOps, and full-stack developers managing multiple Git identities, cloud VMs, and bastion jump hosts",
   "price_usd": 9,
   "sections": [
-    "5-Minute Triage & Scope Check",
-    "Auth, Permissions & Input Validation",
-    "Database Queries, Locks & N+1 Traps",
-    "Idempotency, Concurrency & Failure Modes",
-    "Logging, PII & Observability Checks",
-    "Copy-Paste Constructive PR Comment Templates"
+    "Global Security Hardening & Modern Cipher Defaults",
+    "Connection Multiplexing (ControlMaster) for Instant Reconnects",
+    "Multi-Account Git Hosting (GitHub, GitLab, Bitbucket Key Isolation)",
+    "Bastion & ProxyJump Templates for Private VPCs",
+    "Local, Remote & Dynamic SOCKS Port-Forwarding Blocks",
+    "KeepAlive & Timeout Tuning for Unstable Connections",
+    "Quick-Reference Verification & Key Permission Commands"
   ]
 }

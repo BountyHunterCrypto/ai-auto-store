@@ -78,5 +78,10 @@
     "slug": "backend-pr-review-checklist",
     "title": "Backend & API Pull Request Review Checklist (.md)",
     "price_usd": 9
+  },
+  {
+    "slug": "hardened-ssh-cli-config",
+    "title": "Hardened Developer SSH Config Blueprint (~/.ssh/config)",
+    "price_usd": 9
   }
 ]

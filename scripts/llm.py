@@ -1,6 +1,6 @@
 import json, os, requests
 
-MODEL = "PASTE_THE_SLUG_HERE"
+MODEL = "THE_SLUG_THAT_RETURNED_200"
 
 def ask(prompt, max_tokens=1200):
     r = requests.post(

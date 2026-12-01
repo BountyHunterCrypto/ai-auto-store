@@ -88,5 +88,10 @@
     "slug": "ai-debugging-rca-prompt-kit",
     "title": "AI Debugging & Root-Cause Analysis Prompt Kit (.md)",
     "price_usd": 9
+  },
+  {
+    "slug": "psqlrc-power-user-cli-config",
+    "title": "Power-User PostgreSQL CLI Config (~/.psqlrc)",
+    "price_usd": 9
   }
 ]

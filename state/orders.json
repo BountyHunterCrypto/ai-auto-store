@@ -124,5 +124,12 @@
     "status": "open",
     "sig": "",
     "license": ""
+  },
+  {
+    "slug": "psqlrc-power-user-cli-config",
+    "lamports": 124704019,
+    "status": "open",
+    "sig": "",
+    "license": ""
   }
 ]

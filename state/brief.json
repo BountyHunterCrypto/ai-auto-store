@@ -1,13 +1,13 @@
 {
-  "slug": "ai-debugging-rca-prompt-kit",
-  "title": "AI Debugging & Root-Cause Analysis Prompt Kit (.md)",
-  "buyer": "Working software developer using AI assistants to diagnose production bugs, flaky tests, and unfamiliar codebases",
+  "slug": "psqlrc-power-user-cli-config",
+  "title": "Power-User PostgreSQL CLI Config (~/.psqlrc)",
+  "buyer": "Backend and full-stack developers who regularly query, debug, and inspect PostgreSQL databases from the terminal",
   "price_usd": 9,
   "sections": [
-    "Context Packaging & Minimal Repro Template",
-    "Hypothesis-Driven Stack Trace & Log Triage Prompts",
-    "Concurrency, State & Flaky Test Isolation Prompts",
-    "Git Bisect & Regression Pinpointing Prompts",
-    "Post-Fix Verification & Regression Test Prompts"
+    "Environment-Aware Prompts & Transaction Status Indicators",
+    "Readable Output Formatting, Null Markers & Query Timing",
+    "Per-Database History & Tab-Completion Tuning",
+    "Built-In Diagnostic Macros (:locks, :queries, :bloat, :indexes)",
+    "Quick Install & Safe Local/Staging/Prod Usage Notes"
   ]
 }

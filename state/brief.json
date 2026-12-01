@@ -1,14 +1,13 @@
 {
-  "slug": "git-precommit-safety-hooks",
-  "title": "Git Pre-Commit Safety Hooks: Copy-Paste Guardrails for JS/TS Repos",
-  "buyer": "Working developers who want lightweight local Git guardrails without adopting a full monorepo lint platform",
+  "slug": "git-hook-guardrails-pack",
+  "title": "Git Hook Guardrails Pack: 5 Drop-In Shell Hooks",
+  "buyer": "Working developer maintaining a Git repo who wants safety checks without adopting a framework",
   "price_usd": 9,
   "sections": [
-    "README with install, testing, bypass, and rollback instructions",
-    "12 standalone pre-commit hook scripts for common JS/TS repo risks",
-    "Hook config examples for lint, typecheck, secret scan, large-file, and lockfile checks",
-    "Per-hook customization notes and safe failure messages",
-    "Troubleshooting guide for Windows/macOS/Linux Git hook behavior",
-    "License and copy-paste usage terms"
+    "pre-commit secret scanner",
+    "lint-staged shell hook",
+    "conventional commit-msg validator",
+    "pre-push test runner",
+    "one-command install script and README"
   ]
 }

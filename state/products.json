@@ -28,5 +28,10 @@
     "slug": "git-precommit-safety-hooks",
     "title": "Git Pre-Commit Safety Hooks: Copy-Paste Guardrails for JS/TS Repos",
     "price_usd": 9
+  },
+  {
+    "slug": "git-hook-guardrails-pack",
+    "title": "Git Hook Guardrails Pack: 5 Drop-In Shell Hooks",
+    "price_usd": 9
   }
 ]

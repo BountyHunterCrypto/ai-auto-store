@@ -40,5 +40,12 @@
     "status": "open",
     "sig": "",
     "license": ""
+  },
+  {
+    "slug": "git-hook-guardrails-pack",
+    "lamports": 122400006,
+    "status": "open",
+    "sig": "",
+    "license": ""
   }
 ]

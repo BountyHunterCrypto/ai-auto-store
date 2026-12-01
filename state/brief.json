@@ -1,0 +1,12 @@
+{
+  "slug": "freelance-invoice-tracker-csv",
+  "title": "Freelance Invoice Tracker CSV Template",
+  "buyer": "Freelance designers and developers",
+  "price_usd": 9,
+  "sections": [
+    "Invoice log with status, due date, and payment date columns",
+    "Client and project summary formulas",
+    "Monthly revenue and outstanding balance dashboard",
+    "Payment reminder checklist"
+  ]
+}

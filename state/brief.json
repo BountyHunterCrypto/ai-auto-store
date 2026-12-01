@@ -1,18 +1,13 @@
 {
-  "slug": "git-commit-msg-hook-conventional",
-  "title": "Conventional Commits Git Hook Kit",
-  "buyer": "Working software developers who want enforced, consistent commit messages across team repos without adding heavy tooling",
+  "slug": "pre-commit-guardrails-kit",
+  "title": "Pre-Commit Guardrails Kit",
+  "buyer": "Working developer maintaining a Git repository",
   "price_usd": 9,
   "sections": [
-    "Overview and when to use a commit-msg hook versus CI linting",
-    "Install script for native git hooks (.githooks directory and core.hooksPath setup)",
-    "commit-msg validation script (bash) enforcing type(scope): description format with clear error messages",
-    "Allowed types reference and customization (feat, fix, chore, refactor, docs, test, ci, perf, build, revert)",
-    "prepare-commit-msg template that pre-fills type and scope from the current branch name",
-    "Optional pre-push check that rejects branches with unformatted commits",
-    "Husky and pre-commit framework equivalents for teams already using them",
-    "Bypass policy: when and how to use --no-verify without breaking team rules",
-    "Troubleshooting: hooks not firing, Windows Git Bash line endings, monorepo scope lists",
-    "Sample commit messages: good versus rejected examples"
+    "README with install and usage steps",
+    "pre-commit config for lint, test, and secret scanning",
+    "Portable shell hook scripts for repos without pre-commit",
+    "Secret-scanning hook with allowlist examples",
+    "Bypass, troubleshooting, and team-rollout checklist"
   ]
 }

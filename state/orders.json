@@ -61,5 +61,12 @@
     "status": "open",
     "sig": "",
     "license": ""
+  },
+  {
+    "slug": "pre-commit-guardrails-kit",
+    "lamports": 122400009,
+    "status": "open",
+    "sig": "",
+    "license": ""
   }
 ]

@@ -43,5 +43,10 @@
     "slug": "git-commit-msg-hook-conventional",
     "title": "Conventional Commits Git Hook Kit",
     "price_usd": 9
+  },
+  {
+    "slug": "pre-commit-guardrails-kit",
+    "title": "Pre-Commit Guardrails Kit",
+    "price_usd": 9
   }
 ]

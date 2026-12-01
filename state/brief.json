@@ -1,13 +1,14 @@
 {
-  "slug": "zero-plugin-tmux-dev-config",
-  "title": "Zero-Plugin Tmux Dev Workspace Config (.tmux.conf)",
-  "buyer": "Working backend, DevOps, and terminal-first developers managing multi-pane local and SSH workflows",
+  "slug": "backend-pr-review-checklist",
+  "title": "Backend & API Pull Request Review Checklist (.md)",
+  "buyer": "Working backend and full-stack developers who review team PRs and want to catch production bugs, security flaws, and performance traps fast",
   "price_usd": 9,
   "sections": [
-    "Ergonomic Prefix & Instant Config Reload",
-    "Split-Pane Navigation & Working Directory Inheritance",
-    "Vi Copy Mode & Cross-Platform Clipboard Sync",
-    "Minimalist High-Contrast Status Bar & Latency Tuning",
-    "Inline Keybinding & SSH Nested-Session Cheat Sheet"
+    "5-Minute Triage & Scope Check",
+    "Auth, Permissions & Input Validation",
+    "Database Queries, Locks & N+1 Traps",
+    "Idempotency, Concurrency & Failure Modes",
+    "Logging, PII & Observability Checks",
+    "Copy-Paste Constructive PR Comment Templates"
   ]
 }

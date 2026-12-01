@@ -73,5 +73,10 @@
     "slug": "zero-plugin-tmux-dev-config",
     "title": "Zero-Plugin Tmux Dev Workspace Config (.tmux.conf)",
     "price_usd": 9
+  },
+  {
+    "slug": "backend-pr-review-checklist",
+    "title": "Backend & API Pull Request Review Checklist (.md)",
+    "price_usd": 9
   }
 ]

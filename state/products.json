@@ -48,5 +48,10 @@
     "slug": "pre-commit-guardrails-kit",
     "title": "Pre-Commit Guardrails Kit",
     "price_usd": 9
+  },
+  {
+    "slug": "fzf-git-docker-shell-kit",
+    "title": "FZF Git & Docker Shell Productivity Kit",
+    "price_usd": 9
   }
 ]

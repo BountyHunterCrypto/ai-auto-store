@@ -1,13 +1,12 @@
 {
-  "slug": "pre-commit-guardrails-kit",
-  "title": "Pre-Commit Guardrails Kit",
-  "buyer": "Working developer maintaining a Git repository",
+  "slug": "fzf-git-docker-shell-kit",
+  "title": "FZF Git & Docker Shell Productivity Kit",
+  "buyer": "Backend and full-stack developers working daily in Zsh or Bash terminals",
   "price_usd": 9,
   "sections": [
-    "README with install and usage steps",
-    "pre-commit config for lint, test, and secret scanning",
-    "Portable shell hook scripts for repos without pre-commit",
-    "Secret-scanning hook with allowlist examples",
-    "Bypass, troubleshooting, and team-rollout checklist"
+    "Interactive Git branch, stash, and commit diff selectors",
+    "One-command Docker container attach, tail logs, and prune helpers",
+    "Port-conflict finder and safe process killer functions",
+    "Drop-in .zshrc and .bashrc installer with keybinding cheatsheet"
   ]
 }

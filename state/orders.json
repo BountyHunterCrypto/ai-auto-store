@@ -68,5 +68,12 @@
     "status": "open",
     "sig": "",
     "license": ""
+  },
+  {
+    "slug": "fzf-git-docker-shell-kit",
+    "lamports": 122400010,
+    "status": "open",
+    "sig": "",
+    "license": ""
   }
 ]

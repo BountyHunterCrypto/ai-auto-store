@@ -1,12 +1,13 @@
 {
-  "slug": "freelance-invoice-tracker-csv",
-  "title": "Freelance Invoice Tracker CSV Template",
-  "buyer": "Freelance designers and developers",
+  "slug": "freelance-video-editor-client-onboarding-kit",
+  "title": "Freelance Video Editor Client Onboarding Kit",
+  "buyer": "Solo video editors and small post-production studios",
   "price_usd": 9,
   "sections": [
-    "Invoice log with status, due date, and payment date columns",
-    "Client and project summary formulas",
-    "Monthly revenue and outstanding balance dashboard",
-    "Payment reminder checklist"
+    "Welcome email templates",
+    "Project intake questionnaire",
+    "Scope and revision policy template",
+    "Delivery checklist",
+    "Invoice and payment reminder scripts"
   ]
 }

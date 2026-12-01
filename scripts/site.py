@@ -25,7 +25,7 @@ for p in prods:
 paid = [o for o in orders if o["status"] == "paid"]
 cards = "".join(
     f'<article><h2>{p["title"]}</h2><p>${p["price_usd"]} / '
-    f'{by_slug[p["slug"]]["lamports"] / 1e9:.3f} SOL</p>'
+    f'{by_slug[p["slug"]]["lamports"]} lamports (~{by_slug[p["slug"]]["lamports"] / 1e9:.3f} SOL)</p>'
     f'<p><a href="products/{p["slug"]}.md">read</a></p>'
     f'<p><code>{addr}</code></p></article>' for p in prods)
 lic = "".join(

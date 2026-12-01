@@ -1,12 +1,12 @@
 {
-  "slug": "freelance-contract-clause-swipe-file",
-  "title": "Freelance Contract Clause Swipe File",
-  "buyer": "Freelance web designers and developers who write their own client contracts",
+  "slug": "freelance-proposal-prompt-pack",
+  "title": "Freelance Proposal Prompt Pack",
+  "buyer": "Freelance web designers who write client proposals",
   "price_usd": 9,
   "sections": [
-    "12 ready-to-paste contract clauses covering scope, payment, revisions, delays, and ownership",
-    "Plain-English notes explaining when to use each clause",
-    "Red-flag checklist for risky client contract terms",
-    "Editable Markdown and PDF files for quick reuse"
+    "50 tested ChatGPT prompts for proposal writing",
+    "Fill-in proposal outline templates",
+    "Scope and pricing objection scripts",
+    "Quick-start usage guide"
   ]
 }

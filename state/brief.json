@@ -1,14 +1,12 @@
 {
-  "slug": "posix-git-guardrail-hooks",
-  "title": "Zero-Dependency POSIX Git Guardrail Hooks Pack",
-  "buyer": "Working developers who want fast local commit and push safety checks without installing Python or Node hook managers",
-  "price_usd": 9,
+  "slug": "postgres-zero-downtime-migration-kit",
+  "title": "PostgreSQL Zero-Downtime Migration Scripts & Review Checklist",
+  "buyer": "Backend and full-stack developers running production PostgreSQL schema changes",
+  "price_usd": 12,
   "sections": [
-    "install.sh one-command hook installer and per-repo toggle",
-    "pre-commit secret, token, and .env file scanner",
-    "pre-commit debug statement and merge conflict marker blocker",
-    "pre-commit oversized file and accidental binary guard",
-    "pre-push protected main/release branch and force-push guard",
-    "README.md with environment overrides and emergency bypass flags"
+    "Lock-Timeout & Retry Wrapper SQL Snippets",
+    "Copy-Paste Safe DDL Patterns (Concurrent Indexes, Check Constraints, Backfills)",
+    "Pre-Deploy Migration Review Checklist",
+    "CI Lock-Detection & Dry-Run Shell Scripts"
   ]
 }

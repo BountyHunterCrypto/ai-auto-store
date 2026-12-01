@@ -58,5 +58,10 @@
     "slug": "posix-git-guardrail-hooks",
     "title": "Zero-Dependency POSIX Git Guardrail Hooks Pack",
     "price_usd": 9
+  },
+  {
+    "slug": "postgres-zero-downtime-migration-kit",
+    "title": "PostgreSQL Zero-Downtime Migration Scripts & Review Checklist",
+    "price_usd": 12
   }
 ]

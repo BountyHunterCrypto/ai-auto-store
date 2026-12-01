@@ -82,5 +82,12 @@
     "status": "open",
     "sig": "",
     "license": ""
+  },
+  {
+    "slug": "postgres-zero-downtime-migration-kit",
+    "lamports": 163200012,
+    "status": "open",
+    "sig": "",
+    "license": ""
   }
 ]

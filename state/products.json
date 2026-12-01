@@ -68,5 +68,10 @@
     "slug": "repo-agent-rules-blueprint",
     "title": "CLAUDE.md & AI Coding Agent Rules Blueprint",
     "price_usd": 9
+  },
+  {
+    "slug": "zero-plugin-tmux-dev-config",
+    "title": "Zero-Plugin Tmux Dev Workspace Config (.tmux.conf)",
+    "price_usd": 9
   }
 ]

@@ -96,5 +96,12 @@
     "status": "open",
     "sig": "",
     "license": ""
+  },
+  {
+    "slug": "zero-plugin-tmux-dev-config",
+    "lamports": 123066015,
+    "status": "open",
+    "sig": "",
+    "license": ""
   }
 ]

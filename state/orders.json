@@ -54,5 +54,12 @@
     "status": "open",
     "sig": "",
     "license": ""
+  },
+  {
+    "slug": "git-commit-msg-hook-conventional",
+    "lamports": 122400008,
+    "status": "open",
+    "sig": "",
+    "license": ""
   }
 ]

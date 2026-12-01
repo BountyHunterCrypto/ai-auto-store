@@ -1,14 +1,18 @@
 {
-  "slug": "git-hook-guardrails-kit",
-  "title": "Git Hook Guardrails Kit",
-  "buyer": "Working developer who wants local Git safety checks without adopting a framework",
+  "slug": "git-commit-msg-hook-conventional",
+  "title": "Conventional Commits Git Hook Kit",
+  "buyer": "Working software developers who want enforced, consistent commit messages across team repos without adding heavy tooling",
   "price_usd": 9,
   "sections": [
-    "README.md with install, customization, bypass, and rollback instructions",
-    "pre-commit hook for secrets, large files, merge markers, and debug statements",
-    "commit-msg hook for Conventional Commits validation",
-    "pre-push hook for lint/test commands with stack-specific examples",
-    "install.sh for raw .git/hooks plus Husky-compatible setup notes",
-    "config examples for Node, Python, Go, and generic shell projects"
+    "Overview and when to use a commit-msg hook versus CI linting",
+    "Install script for native git hooks (.githooks directory and core.hooksPath setup)",
+    "commit-msg validation script (bash) enforcing type(scope): description format with clear error messages",
+    "Allowed types reference and customization (feat, fix, chore, refactor, docs, test, ci, perf, build, revert)",
+    "prepare-commit-msg template that pre-fills type and scope from the current branch name",
+    "Optional pre-push check that rejects branches with unformatted commits",
+    "Husky and pre-commit framework equivalents for teams already using them",
+    "Bypass policy: when and how to use --no-verify without breaking team rules",
+    "Troubleshooting: hooks not firing, Windows Git Bash line endings, monorepo scope lists",
+    "Sample commit messages: good versus rejected examples"
   ]
 }

@@ -1,13 +1,12 @@
 {
-  "slug": "freelance-video-editor-client-onboarding-kit",
-  "title": "Freelance Video Editor Client Onboarding Kit",
-  "buyer": "Solo video editors and small post-production studios",
+  "slug": "freelance-contract-clause-swipe-file",
+  "title": "Freelance Contract Clause Swipe File",
+  "buyer": "Freelance web designers and developers who write their own client contracts",
   "price_usd": 9,
   "sections": [
-    "Welcome email templates",
-    "Project intake questionnaire",
-    "Scope and revision policy template",
-    "Delivery checklist",
-    "Invoice and payment reminder scripts"
+    "12 ready-to-paste contract clauses covering scope, payment, revisions, delays, and ownership",
+    "Plain-English notes explaining when to use each clause",
+    "Red-flag checklist for risky client contract terms",
+    "Editable Markdown and PDF files for quick reuse"
   ]
 }

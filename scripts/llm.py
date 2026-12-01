@@ -1,6 +1,6 @@
 import json, os, requests
 
-MODEL = "google/gemini-2.5-flash"
+MODEL = "PASTE_THE_SLUG_HERE"
 
 def ask(prompt, max_tokens=1200):
     r = requests.post(

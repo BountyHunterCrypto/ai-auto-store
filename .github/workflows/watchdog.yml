@@ -61,7 +61,7 @@ jobs:
           api="https://api.github.com/repos/$REPO"
           hdr=(-H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json")
           concl=$(curl -s "${hdr[@]}" "$api/actions/workflows/daily.yml/runs?per_page=1" | jq -r '.workflow_runs[0].conclusion // "none"')
-          [ "$concl" = "failure" ] || { echo "conclusion $concl, no issue"; exit 0; }
+          case "$concl" in failure|cancelled) ;; *) echo "conclusion $concl, no issue"; exit 0 ;; esac
           open=$(curl -s "${hdr[@]}" "$api/issues?state=open&labels=watchdog" | jq '[.[] | select(.title | startswith("daily run failed"))] | length')
           [ "$open" -gt 0 ] && { echo "issue already open"; exit 0; }
           curl -s -X POST "${hdr[@]}" "$api/issues" -d "{\"title\":\"daily run failed $(date -u +%FT%TZ)\",\"labels\":[\"watchdog\"],\"body\":\"The daily run ended in failure. Watchdog has re-dispatched it. Check the Actions tab.\"}"

@@ -375,4 +375,4 @@ Report pass or fail per line with raw output, then stop.
 2026-12-01 research.py dedupe landed bb29b84, then died on the 1200 default;
   site.py price edit silently no-opped
 2026-12-01 6f7f406 fixed all three; run 46752019554 green, live rate 0.013674,
-  non-hook product with fresh lamports, single H1
+  non-hook product with fresh lamports, single H12026-12-01 Updated checkout to v5 and setup-python to v6. Pages v4 owns its upload-artifact pin.

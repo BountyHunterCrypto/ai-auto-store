@@ -117,5 +117,12 @@
     "status": "open",
     "sig": "",
     "license": ""
+  },
+  {
+    "slug": "ai-debugging-rca-prompt-kit",
+    "lamports": 124668018,
+    "status": "open",
+    "sig": "",
+    "license": ""
   }
 ]

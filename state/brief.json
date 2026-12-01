@@ -1,15 +1,13 @@
 {
-  "slug": "hardened-ssh-cli-config",
-  "title": "Hardened Developer SSH Config Blueprint (~/.ssh/config)",
-  "buyer": "Working backend, DevOps, and full-stack developers managing multiple Git identities, cloud VMs, and bastion jump hosts",
+  "slug": "ai-debugging-rca-prompt-kit",
+  "title": "AI Debugging & Root-Cause Analysis Prompt Kit (.md)",
+  "buyer": "Working software developer using AI assistants to diagnose production bugs, flaky tests, and unfamiliar codebases",
   "price_usd": 9,
   "sections": [
-    "Global Security Hardening & Modern Cipher Defaults",
-    "Connection Multiplexing (ControlMaster) for Instant Reconnects",
-    "Multi-Account Git Hosting (GitHub, GitLab, Bitbucket Key Isolation)",
-    "Bastion & ProxyJump Templates for Private VPCs",
-    "Local, Remote & Dynamic SOCKS Port-Forwarding Blocks",
-    "KeepAlive & Timeout Tuning for Unstable Connections",
-    "Quick-Reference Verification & Key Permission Commands"
+    "Context Packaging & Minimal Repro Template",
+    "Hypothesis-Driven Stack Trace & Log Triage Prompts",
+    "Concurrency, State & Flaky Test Isolation Prompts",
+    "Git Bisect & Regression Pinpointing Prompts",
+    "Post-Fix Verification & Regression Test Prompts"
   ]
 }

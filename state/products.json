@@ -83,5 +83,10 @@
     "slug": "hardened-ssh-cli-config",
     "title": "Hardened Developer SSH Config Blueprint (~/.ssh/config)",
     "price_usd": 9
+  },
+  {
+    "slug": "ai-debugging-rca-prompt-kit",
+    "title": "AI Debugging & Root-Cause Analysis Prompt Kit (.md)",
+    "price_usd": 9
   }
 ]

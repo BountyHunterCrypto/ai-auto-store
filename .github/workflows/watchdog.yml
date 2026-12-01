@@ -26,7 +26,7 @@ jobs:
           else
             echo "recent commit exists"
           fi
-      - name: re-dispatch a failed or stalled daily run
+      - name: assess the last finished daily run
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
@@ -34,34 +34,46 @@ jobs:
           set -u
           api="https://api.github.com/repos/$REPO"
           hdr=(-H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json")
-          last=$(curl -s "${hdr[@]}" "$api/actions/workflows/daily.yml/runs?per_page=1")
-          concl=$(echo "$last" | jq -r '.workflow_runs[0].conclusion // "none"')
-          state=$(echo "$last" | jq -r '.workflow_runs[0].status // "none"')
-          ok_at=$(curl -s "${hdr[@]}" "$api/actions/workflows/daily.yml/runs?per_page=1&status=success" | jq -r '.workflow_runs[0].created_at // "none"')
-          echo "status=$state conclusion=$concl last_success=$ok_at"
+          done=$(curl -s "${hdr[@]}" "$api/actions/workflows/daily.yml/runs?status=completed&per_page=1")
+          concl=$(echo "$done" | jq -r '.workflow_runs[0].conclusion // "none"')
+          ok_at=$(curl -s "${hdr[@]}" "$api/actions/workflows/daily.yml/runs?status=success&per_page=1" | jq -r '.workflow_runs[0].created_at // "none"')
+          flight=$(curl -s "${hdr[@]}" "$api/actions/workflows/daily.yml/runs?status=in_progress&per_page=1" | jq '.workflow_runs | length')
+          queued=$(curl -s "${hdr[@]}" "$api/actions/workflows/daily.yml/runs?status=queued&per_page=1" | jq '.workflow_runs | length')
           age=9999
           if [ "$ok_at" != "none" ]; then
             age=$(( ( $(date -u +%s) - $(date -u -d "$ok_at" +%s) ) / 3600 ))
           fi
-          echo "hours since last success: $age"
-          if [ "$state" = "in_progress" ] || [ "$state" = "queued" ]; then
-            echo "a daily run is already in flight"
-            exit 0
+          echo "last_finished=$concl in_flight=$flight queued=$queued hours_since_success=$age"
+          echo "concl=$concl" >> "$GITHUB_ENV"
+          echo "age=$age" >> "$GITHUB_ENV"
+          if [ "$flight" -gt 0 ] || [ "$queued" -gt 0 ]; then
+            echo "already_in_flight=1" >> "$GITHUB_ENV"
+          else
+            echo "already_in_flight=0" >> "$GITHUB_ENV"
           fi
-          if [ "$concl" = "failure" ] || [ "$concl" = "cancelled" ] || [ "$age" -ge 30 ]; then
-            echo "dispatching daily"
-            curl -s -X POST "${hdr[@]}" "$api/actions/workflows/daily.yml/dispatches" -d '{"ref":"master"}'
-          fi
-      - name: open an issue if the last run failed
+      - name: re-dispatch a failed, cancelled or stalled daily
+        if: env.already_in_flight == '0'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
         run: |
           set -u
+          if [ "$concl" = "failure" ] || [ "$concl" = "cancelled" ] || [ "$age" -ge 30 ]; then
+            echo "dispatching daily"
+            curl -s -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/$REPO/actions/workflows/daily.yml/dispatches" -d '{"ref":"master"}'
+          else
+            echo "nothing to do"
+          fi
+      - name: open an issue if the last finished run failed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -u
+          case "$concl" in failure|cancelled) ;; *) echo "conclusion $concl, no issue"; exit 0 ;; esac
           api="https://api.github.com/repos/$REPO"
           hdr=(-H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json")
-          concl=$(curl -s "${hdr[@]}" "$api/actions/workflows/daily.yml/runs?per_page=1" | jq -r '.workflow_runs[0].conclusion // "none"')
-          case "$concl" in failure|cancelled) ;; *) echo "conclusion $concl, no issue"; exit 0 ;; esac
           open=$(curl -s "${hdr[@]}" "$api/issues?state=open&labels=watchdog" | jq '[.[] | select(.title | startswith("daily run failed"))] | length')
           [ "$open" -gt 0 ] && { echo "issue already open"; exit 0; }
-          curl -s -X POST "${hdr[@]}" "$api/issues" -d "{\"title\":\"daily run failed $(date -u +%FT%TZ)\",\"labels\":[\"watchdog\"],\"body\":\"The daily run ended in failure. Watchdog has re-dispatched it. Check the Actions tab.\"}"
+          curl -s -X POST "${hdr[@]}" "$api/issues" -d "{\"title\":\"daily run failed $(date -u +%FT%TZ)\",\"labels\":[\"watchdog\"],\"body\":\"The last daily run ended in $concl. Watchdog has re-dispatched it. Check the Actions tab.\"}"

@@ -53,5 +53,10 @@
     "slug": "fzf-git-docker-shell-kit",
     "title": "FZF Git & Docker Shell Productivity Kit",
     "price_usd": 9
+  },
+  {
+    "slug": "posix-git-guardrail-hooks",
+    "title": "Zero-Dependency POSIX Git Guardrail Hooks Pack",
+    "price_usd": 9
   }
 ]

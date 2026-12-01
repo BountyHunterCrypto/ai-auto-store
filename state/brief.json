@@ -1,12 +1,14 @@
 {
-  "slug": "fzf-git-docker-shell-kit",
-  "title": "FZF Git & Docker Shell Productivity Kit",
-  "buyer": "Backend and full-stack developers working daily in Zsh or Bash terminals",
+  "slug": "posix-git-guardrail-hooks",
+  "title": "Zero-Dependency POSIX Git Guardrail Hooks Pack",
+  "buyer": "Working developers who want fast local commit and push safety checks without installing Python or Node hook managers",
   "price_usd": 9,
   "sections": [
-    "Interactive Git branch, stash, and commit diff selectors",
-    "One-command Docker container attach, tail logs, and prune helpers",
-    "Port-conflict finder and safe process killer functions",
-    "Drop-in .zshrc and .bashrc installer with keybinding cheatsheet"
+    "install.sh one-command hook installer and per-repo toggle",
+    "pre-commit secret, token, and .env file scanner",
+    "pre-commit debug statement and merge conflict marker blocker",
+    "pre-commit oversized file and accidental binary guard",
+    "pre-push protected main/release branch and force-push guard",
+    "README.md with environment overrides and emergency bypass flags"
   ]
 }

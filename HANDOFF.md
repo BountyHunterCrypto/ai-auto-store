@@ -175,4 +175,4 @@ both workflows active. Report pass or fail per line with raw output, then stop.
 2026-12-01 scaffold, repo public, Pages enabled, secrets set
 2026-12-01 self-payment matched, order paid, license written
 2026-12-01 deploy fixed with upload-pages-artifact@v4, license live
-2026-12-01 gemini-2.5-flash retired mid-session, slug replaced after probing
+2026-12-01 gemini-2.5-flash retired mid-session, slug replaced after probing2026-12-01 slug fixed and proven, bodies written, cp1252->utf-8 transcode, deploy flaking on Pages quota

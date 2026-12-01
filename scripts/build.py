@@ -35,6 +35,8 @@ for budget in (9000, 16000, 16000):
         break
     print(f"short at {budget}: {len(body)} chars")
 
+body = re.sub(r"\A\s*#\s+.*?\n", "", body, count=1)
+
 if len(body) < 400:
     raise SystemExit(f"body too short after retries: {len(body)} chars")
 

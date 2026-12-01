@@ -9,9 +9,10 @@ CATEGORIES = [
 
 os.makedirs("state", exist_ok=True)
 meta = json.load(open("state/products.json")) if os.path.exists("state/products.json") else []
-existing = "\n".join(f"- {p['title']}" for p in meta) or "- none yet"
+existing = "\n".join(f"- {p['title']} ({p['slug']})" for p in meta) or "- none yet"
+taken = {p["slug"] for p in meta}
 
-out = ask(
+PROMPT = (
     f"Niche: {NICHE}. The buyer is a working developer. Pick one narrow product "
     "that helps developers in their own work. It must be a single file AI can "
     "generate today.\n\n"
@@ -22,6 +23,39 @@ out = ask(
     "Reply as JSON only: "
     '{"slug":"kebab-case","title":"...","buyer":"...","price_usd":9,'
     '"sections":["...","..."]}')
-m = re.search(r"\{.*\}", out, re.S)
-json.dump(json.loads(m.group(0)), open("state/brief.json", "w"), indent=2)
-print("brief ok")
+
+brief = None
+for budget in (9000, 16000, 16000):
+    try:
+        out = ask(PROMPT, max_tokens=budget)
+    except SystemExit as e:
+        print(f"empty at {budget}: {e}")
+        continue
+    m = re.search(r"\{.*\}", out, re.S)
+    if not m:
+        print(f"no json at {budget}: {out[:120]!r}")
+        continue
+    try:
+        cand = json.loads(m.group(0))
+    except Exception as e:
+        print(f"bad json at {budget}: {e}")
+        continue
+    slug = cand.get("slug") or re.sub(r"[^a-z0-9]+", "-", str(cand.get("title", "")).lower()).strip("-")
+    if not cand.get("title") or not slug:
+        print(f"incomplete at {budget}")
+        continue
+    if slug in taken:
+        print(f"duplicate slug {slug} at {budget}")
+        continue
+    cand["slug"] = slug
+    cand.setdefault("buyer", "a working developer")
+    cand.setdefault("price_usd", 9)
+    cand.setdefault("sections", ["Overview", "Setup", "Usage", "Examples", "Checklist"])
+    brief = cand
+    break
+
+if brief is None:
+    raise SystemExit("research failed after retries")
+
+json.dump(brief, open("state/brief.json", "w"), indent=2)
+print(f"brief ok: {brief['slug']}")

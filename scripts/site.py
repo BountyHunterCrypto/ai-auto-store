@@ -3,6 +3,33 @@ import json, os, shutil
 cfg = json.load(open("state/config.json")) if os.path.exists("state/config.json") else {}
 addr = cfg.get("sol_address", "")
 per_usd = float(cfg.get("sol_per_usd", 0.0136))
+
+
+def _sol_usd():
+    import requests
+    try:
+        r = requests.get("https://api.coingecko.com/api/v3/simple/price",
+                         params={"ids": "solana", "vs_currencies": "usd"}, timeout=20)
+        r.raise_for_status()
+        return float(r.json()["solana"]["usd"])
+    except Exception:
+        r = requests.get("https://api.binance.com/api/v3/ticker/price",
+                         params={"symbol": "SOLUSDT"}, timeout=20)
+        r.raise_for_status()
+        return float(r.json()["price"])
+
+
+try:
+    _usd = _sol_usd()
+    if _usd > 0:
+        per_usd = round(1.0 / _usd, 6)
+        cfg["sol_per_usd"] = per_usd
+        os.makedirs("state", exist_ok=True)
+        json.dump(cfg, open("state/config.json", "w"), indent=2)
+        print(f"sol ${_usd:.2f} -> {per_usd:.6f} SOL/USD")
+except Exception as e:
+    print(f"price fetch failed, keeping {per_usd:.6f}: {e}")
+
 prods = json.load(open("state/products.json")) if os.path.exists("state/products.json") else []
 orders = json.load(open("state/orders.json")) if os.path.exists("state/orders.json") else []
 

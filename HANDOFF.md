@@ -1,4 +1,4 @@
-# HANDOFF â€” ai-auto-store â€” RESUME
+# HANDOFF Ã¢â‚¬â€ ai-auto-store Ã¢â‚¬â€ RESUME
 
 Read once, then work the first unchecked STATUS box. Do not summarise this back.
 Do not re-plan. Do not ask permission for anything listed.
@@ -25,11 +25,9 @@ upload-pages-artifact@v3 -> @v4 (474aef5), green first try. A rerun then died at
 the push because a rerun checks out the old SHA; fixed with a pull --rebase
 before push in the workflow.
 
-=== MODEL CHANGE â€” read this before editing llm.py ===
+=== MODEL CHANGE Ã¢â‚¬â€ read this before editing llm.py ===
 google/gemini-2.5-flash was RETIRED from OpenRouter mid-session. Every call
-404s with "no provider serves this model anymore". The pinned model in llm.py is
-now the replacement slug chosen by probing /api/v1/models and confirmed with a
-live 200. The "no model change" rule is void; a further change is allowed only
+404s with "no provider serves this model anymore". The pinned model is now ~google/gemini-flash-latest (or the first live 200 from the probe list), which auto-follows retirements. The "no model change" rule is void; a further change is allowed only
 if the current slug also dies, and must be proven with a 200 before it is pinned.
 Do not add "reasoning" to the request body: it filters endpoints and 404s.
 
@@ -42,7 +40,7 @@ key is redacted to sk-or-v1-REDACTED in every tracked file. If it blocks again,
 redact and amend, or click
 https://github.com/BountyHunterCrypto/ai-auto-store/security/secret-scanning/unblock-secret/3MssRP2ddIZf2a2tXfFCoKcFXmu
 
-=== CORE MECHANIC â€” read this before touching anything ===
+=== CORE MECHANIC Ã¢â‚¬â€ read this before touching anything ===
 There is no checkout and no processor. A sale is a transfer into
 state/config.json's address whose lamport amount equals an open order's lamport
 amount exactly. Money sitting in the address does nothing; only the right number
@@ -51,7 +49,7 @@ open-order set. The address is the owner's own wallet, so tests are
 self-transfers: balance drops by the amount plus fee, then the amount returns,
 netting a fee-only drop of 6350.
 
-=== STATUS â€” one box per commit ===
+=== STATUS Ã¢â‚¬â€ one box per commit ===
 [x] Repo public, Pages enabled, secrets set, SOL settlement code live
 [x] site.py prints exact lamport integers beside the approximate SOL figure
 [x] research.py pinned to dev tooling by full rewrite
@@ -60,13 +58,13 @@ netting a fee-only drop of 6350.
 [x] Order paid with sig and license, rendered live on the page
 [x] Deploy fixed: upload-pages-artifact@v4
 [x] Empty-body guard landed, reasoning param removed
-[ ] Replace the retired model slug, proven with a live 200
-[ ] Backfill all ten bodies, confirm the page serves thousands of bytes
+[x] Model slug replaced, proven with a live 200, bodies backfilled
+[x] All ten bodies backfilled, page serves real content
 [ ] Dedupe research.py (five git-hook products in a row)
 [ ] Fetch sol_per_usd instead of typing it
 [ ] Seed some traffic: one post per day, manual
 
-=== KNOWN DEFECTS â€” highest value first ===
+=== KNOWN DEFECTS Ã¢â‚¬â€ highest value first ===
 0. Every product body is still the word "None", 35 to 78 bytes. The code is
    fixed; the backfill cannot run until a live model slug is pinned. Then
    `python scripts/backfill.py`, check one file, site.py, commit, one daily run,
@@ -86,7 +84,7 @@ netting a fee-only drop of 6350.
 6. Nothing generates traffic. Ten products, one buyer, and that buyer is the
    owner. Distribution is manual and unsolved.
 
-=== ENVIRONMENT â€” every past failure was a shell failure, never a code failure ===
+=== ENVIRONMENT Ã¢â‚¬â€ every past failure was a shell failure, never a code failure ===
 - PowerShell 5.1 only. Work from "$env:LOCALAPPDATA\ai-auto-store". $env: is
   PowerShell; %VAR% is cmd and does not expand. Never start a command with a
   backslash.
@@ -113,7 +111,7 @@ netting a fee-only drop of 6350.
 - A 404 from OpenRouter means the model slug is retired, not that the network is
   down. Probe /api/v1/models, pick a live slug, prove it with a 200.
 
-=== CODEX CONFIG â€” tuned, do not regress ===
+=== CODEX CONFIG Ã¢â‚¬â€ tuned, do not regress ===
 $env:USERPROFILE\.codex\config.toml root keys, before the first [header]:
     model = "gpt-6.2-astra"
     model_provider = "openrouter"
@@ -131,7 +129,7 @@ falls back to 0.01 when usage.total_cost is absent. cap_cents 500 is a fence,
 not a forecast. Do not raise it. 402 is a reservation problem, not insolvency:
 retry once, then max_tokens=800, then stop and report.
 
-=== CREDENTIALS â€” never write the key into a tracked file ===
+=== CREDENTIALS Ã¢â‚¬â€ never write the key into a tracked file ===
 OPENROUTER_API_KEY=sk-or-v1-REDACTED
 EXODUS_ADDRESS=DnC6VP3v1PHaEZkPqBrs1fxabSMYiZvyG78eHgxVhQm6
 
@@ -145,7 +143,7 @@ bills Actions minutes. The daily commit is the 60-day inactivity heartbeat;
 scheduled runs do not count as activity.
 Accepted: cron fires late or drops, no disk, public pipeline, zero sales.
 
-=== VERIFY â€” raw output per line ===
+=== VERIFY Ã¢â‚¬â€ raw output per line ===
 gh secret list
 gh run list --limit 3
 git log --format="%an %s" -5

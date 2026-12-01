@@ -1,12 +1,12 @@
 {
-  "slug": "freelance-proposal-prompt-pack",
-  "title": "Freelance Proposal Prompt Pack",
-  "buyer": "Freelance web designers who write client proposals",
+  "slug": "freelance-dev-client-onboarding-kit",
+  "title": "Freelance Dev Client Onboarding Kit",
+  "buyer": "Solo freelance developers and small dev studios",
   "price_usd": 9,
   "sections": [
-    "50 tested ChatGPT prompts for proposal writing",
-    "Fill-in proposal outline templates",
-    "Scope and pricing objection scripts",
-    "Quick-start usage guide"
+    "Welcome email and intake questionnaire templates",
+    "Project scope, timeline, and revision-policy checklist",
+    "Kickoff call agenda and client expectation script",
+    "Deposit invoice reminder and handoff email templates"
   ]
 }

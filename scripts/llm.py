@@ -7,7 +7,6 @@ def ask(prompt, max_tokens=1200):
         "https://openrouter.ai/api/v1/chat/completions",
         headers={"Authorization": f"Bearer {os.environ['OPENROUTER_API_KEY']}"},
         json={"model": MODEL, "max_tokens": max_tokens,
-              "reasoning": {"effort": "low"},
               "messages": [{"role": "user", "content": prompt}]},
         timeout=120)
     r.raise_for_status()

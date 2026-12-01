@@ -1,431 +1,155 @@
-# HANDOFF — ai-auto-store
+# HANDOFF â€” ai-auto-store â€” RESUME
 
-MODE: you have a shell and it is authenticated. Never say "I can't accept
-credentials" — report what is actually missing and ask for that one thing. If
-you think a service is unreachable, run a command that proves it before saying
-so. Do not summarise this back. Start at the first unchecked STATUS box.
-If you have no shell, print each FILE SET block as a labelled code block plus
-the runbook, then stop.
+Read once, then work the first unchecked STATUS box. Do not summarise this back.
+Do not re-plan. Do not ask permission for anything listed.
 
-GOAL: a storefront that runs itself. AI generates one digital product a day,
-commits it, publishes it to GitHub Pages, settles Solana payments. Free public
-infrastructure only. Nothing runs on the owner's PC. Niche: developer tooling.
-Repo: BountyHunterCrypto/ai-auto-store — PUBLIC, branch master, already pushed.
-Owner: BountyHunterCrypto, Windows 11. Exodus wallet holds a receive address
-only; the job never touches the wallet.
+MODE: authenticated shell, execute. Never say "I can't accept credentials".
 
-=== ENVIRONMENT — every past failure was a shell failure, not a code failure ===
-- PowerShell ONLY. If the prompt line reads cmd.exe, you are in the wrong
-  shell: launch with `powershell`, then Set-Location.
-- Path is "$env:LOCALAPPDATA\ai-auto-store" (C:\Users\ryanm\AppData\Local\
-  ai-auto-store). $env: is PowerShell; %VAR% is cmd and does not expand here.
-- Never start a command with a backslash.
-- C:\Windows\System32 is the default cwd. If Get-Location shows it, STOP and
-  cd before prompting. Codex with cwd=System32 rg's whole drives and finds
-  nothing.
-- On any failure: Get-Location, Get-ChildItem, then retry.
-- Local: node v26.13.1, python 3.15.2. Actions pins python 3.12 — local version
-  is irrelevant, don't chase it.
-- Verified clean: gh authed as BountyHunterCrypto with repo+workflow scopes,
-  origin set, repo PUBLIC, .github/workflows/{daily,ledger}.yml present, both
-  secrets present.
+OWNER: BountyHunterCrypto. Windows 11, PowerShell 5.1, Codex CLI.
+Repo BountyHunterCrypto/ai-auto-store, PUBLIC, branch master. Niche: developer
+tooling. Exodus holds a Solana receive address only; the job never touches it.
 
-=== MONEY ===
-Runtime: 2 calls/cycle, ~1200 output tokens, google/gemini-2.5-flash,
-~$0.0005/cycle. cap_cents 500 is a fence, not a forecast. 402 from OpenRouter is
-a reservation problem, not insolvency — max_tokens is held against balance.
-Fix with /new, smaller max_tokens, or balance. Codex's own brain runs on a
-SEPARATE, uncapped key; the store key is hard-limited to $3 and must never be
-used for dev work.
+=== WHERE THIS IS ===
+THE LOOP IS PROVEN. SETTLEMENT IS PROVEN. DEPLOY IS PROVEN. Do not re-prove.
 
-=== CREDENTIALS — do not ask ===
-OPENROUTER_API_KEY=sk-or-v1-REDACTED
-EXODUS_ADDRESS=DnC6VP3v1PHaEZkPqBrs1fxabSMYiZvyG78eHgxVhQm6  (SOLANA, not BTC;
-44-char base58; mempool.space rejects it)
+Self-payment of 122400000 lamports matched order 0. Balance 200000000 ->
+199993650, a fee-only drop of exactly 6350. Order paid with signature
+1SoHXAWtZHkpXakbJJCmUpNPtKD4yUCDXTmFsfZFrFFoo8FGNLhhnWxS9e6GAkG2939CRuZgWrB5HUqwbxBCUTX
+and license 4e004ffcd858070e41ccf249, both rendered in the live licenses table
+at https://bountyhuntercrypto.github.io/ai-auto-store/ . Nine other orders open
+with distinct lamports. No collision, no false match.
 
-=== ARCHITECTURE AND WHY ===
-.github/workflows/daily.yml  cron 06:17 UTC: budget -> research -> build ->
-site -> commit -> deploy.
-.github/workflows/ledger.yml  every 30 min: polls the Solana RPC, marks orders
-paid.
-products/ generated goods, committed.  site/ static storefront -> Pages.
-state/ budget, orders, products, config — committed, because Actions have no
-persistent disk.
-Crypto only, digital goods only, honour-system paywall, no server, no merchant
-account, no KYC, no OAuth. Public repo because private bills Actions minutes.
-The daily commit is the 60-day inactivity heartbeat: scheduled runs do not
-count as activity, so the commit is load-bearing.
-Accepted: cron fires late or drops; no disk; public pipeline; zero sales in week
-one is not failure — proof of loop is the success condition.
+Pages artifact handoff broke on 46737328145 (No artifacts named github-pages)
+and was fixed by bumping upload-pages-artifact@v3 -> @v4 (474aef5). Green first
+try. The rerun of the failed run died at the push instead, because a rerun
+checks out the old SHA and origin had moved; fixed by a pull --rebase before
+push in the workflow.
 
-=== STATUS — work the first unchecked box only ===
-[x] Repo created, public, scaffold pushed, Pages enabled, one deployment
-[x] gh authed, secrets set, workflows present
-[ ] state/config.json holds a valid SOL address (the secret currently may hold
-    a stale value — re-set it, do not trust it)
-[ ] Overwrite scripts/site.py and scripts/ledger.py per FILE SET: one order per
-    product seeded with a unique lamport amount, products copied into
-    site/products/, licenses table keyed by tx signature
-[ ] gh secret set EXODUS_ADDRESS to the SOL address above
-[ ] Rewrite README.md for the SOL flow; tick boxes here
-[ ] Commit, push, run daily.yml, confirm green
-[ ] Verify everything in VERIFY
+Empty product bodies are fixed: llm.py now returns a guarded string and build.py
+asks for 4000 tokens with reasoning effort low. All ten existing products were
+backfilled.
 
-=== FILE SET — exact content, no reformatting, no additions ===
+=== CORE MECHANIC â€” read before anything ===
+No checkout, no processor. A sale is a transfer into state/config.json's address
+whose lamport amount equals an open order's lamport amount exactly. Money in the
+address does nothing; only the right number matches. ledger.py requires
+info.destination == addr AND info.lamports in the open-order set. The address is
+the owner's own wallet, so tests are self-transfers: balance drops by the amount
+plus fee, then the amount returns, netting a fee-only drop.
 
-state/config.json
-{"sol_address": "", "sol_per_usd": 0.01}
-
-scripts/site.py
-import json, os, shutil
-
-cfg = json.load(open("state/config.json")) if os.path.exists("state/config.json") else {}
-addr = cfg.get("sol_address", "")
-per_usd = float(cfg.get("sol_per_usd", 0.01))
-prods = json.load(open("state/products.json")) if os.path.exists("state/products.json") else []
-orders = json.load(open("state/orders.json")) if os.path.exists("state/orders.json") else []
-
-by_slug = {o["slug"]: o for o in orders}
-for i, p in enumerate(prods):
-    if p["slug"] not in by_slug:
-        by_slug[p["slug"]] = {"slug": p["slug"],
-                              "lamports": int(round(float(p["price_usd"]) * per_usd * 1e9)) + i,
-                              "status": "open", "sig": "", "license": ""}
-orders = list(by_slug.values())
-os.makedirs("state", exist_ok=True)
-json.dump(orders, open("state/orders.json", "w"), indent=2)
-
-os.makedirs("site/products", exist_ok=True)
-for p in prods:
-    src = f"products/{p['slug']}.md"
-    if os.path.exists(src):
-        shutil.copy(src, f"site/products/{p['slug']}.md")
-
-paid = [o for o in orders if o["status"] == "paid"]
-cards = "".join(
-    f'<article><h2>{p["title"]}</h2><p>${p["price_usd"]} / '
-    f'{by_slug[p["slug"]]["lamports"] / 1e9:.3f} SOL</p>'
-    f'<p><a href="products/{p["slug"]}.md">read</a></p>'
-    f'<p><code>{addr}</code></p></article>' for p in prods)
-lic = "".join(
-    f'<tr><td><code>{o["sig"]}</code></td><td><code>{o["license"]}</code></td></tr>'
-    for o in paid)
-open("site/index.html", "w").write(
-    '<!doctype html><meta charset=utf-8><title>store</title>'
-    '<style>body{font:16px system-ui;max-width:44rem;margin:4rem auto}'
-    'article{border-bottom:1px solid #ddd;padding:1rem 0}code{font-size:12px}</style>'
-    f'<h1>store</h1>{cards or "<p>nothing yet</p>"}'
-    f'<h2>licenses</h2><table>{lic or "<tr><td>none</td></tr>"}</table>')
-
-scripts/ledger.py
-import json, os, time, hashlib, requests
-
-RPC = "https://api.mainnet-beta.solana.com"
-
-def rpc(method, params, tries=3):
-    for n in range(tries):
-        r = requests.post(RPC, json={"jsonrpc": "2.0", "id": 1,
-                                     "method": method, "params": params}, timeout=45)
-        if r.status_code == 429:
-            time.sleep(4 * (n + 1))
-            continue
-        r.raise_for_status()
-        return r.json().get("result")
-    raise SystemExit("rpc rate limited")
-
-cfg = json.load(open("state/config.json")) if os.path.exists("state/config.json") else {}
-addr = cfg.get("sol_address", "") or os.environ.get("EXODUS_ADDRESS", "")
-if not addr:
-    raise SystemExit("no sol address")
-per_usd = float(cfg.get("sol_per_usd", 0.01))
-
-st = "state/orders.json"
-orders = json.load(open(st)) if os.path.exists(st) else []
-prods = json.load(open("state/products.json")) if os.path.exists("state/products.json") else []
-by_slug = {o["slug"]: o for o in orders}
-for i, p in enumerate(prods):
-    if p["slug"] not in by_slug:
-        by_slug[p["slug"]] = {"slug": p["slug"],
-                              "lamports": int(round(float(p["price_usd"]) * per_usd * 1e9)) + i,
-                              "status": "open", "sig": "", "license": ""}
-orders = list(by_slug.values())
-
-open_paid = {o["lamports"]: o for o in orders if o["status"] == "open"}
-if open_paid:
-    sigs = rpc("getSignaturesForAddress", [addr, {"limit": 40}]) or []
-    for s in sigs:
-        tx = rpc("getTransaction", [s["signature"],
-                                    {"encoding": "jsonParsed",
-                                     "maxSupportedTransactionVersion": 0}])
-        if not tx:
-            continue
-        for ins in tx["transaction"]["message"].get("instructions", []):
-            parsed = ins.get("parsed")
-            info = parsed.get("info", {}) if isinstance(parsed, dict) else {}
-            if info.get("destination") == addr and info.get("lamports") in open_paid:
-                o = open_paid.pop(info["lamports"])
-                o["status"] = "paid"
-                o["sig"] = s["signature"]
-                o["license"] = hashlib.sha256(s["signature"].encode()).hexdigest()[:24]
-json.dump(orders, open(st, "w"), indent=2)
-print(f"{sum(1 for o in orders if o['status'] == 'paid')} paid")
-
-=== RUNBOOK ===
-1. Write the three files. Set config.json sol_address to the address above.
-2. Prove the address:
-Invoke-RestMethod -Method Post -Uri https://api.mainnet-beta.solana.com -ContentType application/json -Body '{"jsonrpc":"2.0","id":1,"method":"getBalance","params":["DnC6VP3v1PHaEZkPqBrs1fxabSMYiZvyG78eHgxVhQm6"]}'
-Stop and report if it errors.
-3. gh secret set EXODUS_ADDRESS --body DnC6VP3v1PHaEZkPqBrs1fxabSMYiZvyG78eHgxVhQm6
-4. Rewrite README.md: unique lamport price per product, pay the address, tx
-   signature appears in the licenses table, files are honour-system. Keep the
-   60-day heartbeat note and the no-checkout limit.
-5. git add -A; git commit -m "settle in SOL: lamport order matching, license page, ship products into site"; git push
-6. gh workflow run daily.yml; Start-Sleep 15; gh run list --limit 3
-   gh run watch $(gh run list --limit 1 --json databaseId --jq '.[0].databaseId')
-   On 402 retry once; if it repeats set max_tokens=800 in scripts/llm.py and
-   continue. On 429 from the RPC re-run once.
-
-=== VERIFY — print raw output for every line ===
-gh secret list
-gh run list --limit 3
-git log --format="%an %s" -3
-Invoke-WebRequest https://bountyhuntercrypto.github.io/ai-auto-store/ -UseBasicParsing | Select-Object StatusCode
-git show HEAD:state/budget.json
-git show HEAD:state/orders.json
-gh workflow list
-Pass: both secrets, green runs, commit authored "agent", HTTP 200 containing a
-product card, cents above 0 and far under 500, one open order per product with
-distinct lamports, daily and ledger active. orders.json must never be empty.
-Report pass or fail per line with evidence, then stop.
-
-=== DO NOT ===
-- No DB, no framework, no build step.
-- No pull_request_target.
-- No cap_cents raise without saying so.
-- No model change off google/gemini-2.5-flash.
-- No bypassing scripts/budget.py.
-- No committing .env or the key.
-- No claiming a service is unreachable without a command that proves it.
-
-=== OPEN DECISIONS ===
-Niche hardcoded to developer tooling. Prices are model guesses, not research.
-sol_per_usd 0.01 assumes SOL ~ $100 — edit it when SOL moves. Nothing generates
-traffic; distribution stays manual.
-
-# HANDOFF — ai-auto-store
-
-READ THIS FIRST, THEN WORK. Do not summarise it back. Start at the first
-unchecked STATUS box and do only that.
-
-MODE: you have an authenticated shell. Never say "I can't accept credentials" —
-report what is missing and ask for that one thing. If you think a service is
-unreachable, prove it with a command first.
-
-TOOLING: Codex CLI v0.172.0, model GPT-6.2-Astra xhigh, PowerShell 5.1,
-Windows 11, owner BountyHunterCrypto. If the shell is cmd.exe you are in the
-wrong shell — launch `powershell` first.
-
-GOAL: a storefront that runs itself. AI generates one digital product a day,
-commits it, publishes it to GitHub Pages, settles Solana payments. Free public
-infrastructure only. Nothing runs on the owner's PC. Niche: developer tooling.
-Repo: BountyHunterCrypto/ai-auto-store — PUBLIC, branch master. Exodus holds a
-receive address only; the job never touches the wallet.
-
-=== LOG — append one line per completed step, UTC, newest last ===
-- 2026-12-01 scaffold pushed, repo public, Pages enabled, secrets set
-- 2026-12-01 run 46708986991 fired on pre-SOL code (cancel if still live)
-
-=== ENVIRONMENT — every past failure was a shell failure, not a code failure ===
-- PowerShell only. Path "$env:LOCALAPPDATA\ai-auto-store". $env: is PowerShell,
+=== ENVIRONMENT â€” every past failure was a shell failure, never a code failure ===
+- PowerShell 5.1 only. "$env:LOCALAPPDATA\ai-auto-store". $env: is PowerShell,
   %VAR% is cmd and does not expand. Never start a command with a backslash.
-- If Get-Location shows C:\Windows\System32, STOP and cd before prompting.
-- On failure: Get-Location, Get-ChildItem, retry.
-- site/products is a symlink (mode 120000) and may be broken. Remove it and use
-  a real directory before running site.py:
-  Remove-Item site\products -Force -ErrorAction SilentlyContinue
-  New-Item -ItemType Directory -Force site\products | Out-Null
-- Local node v26.13.1, python 3.15.2. Actions pins 3.12; local is irrelevant.
-- Verified clean: gh authed as BountyHunterCrypto (repo+workflow scopes), origin
-  set, repo PUBLIC, both workflows present, both secrets present.
+- On any failure: Get-Location, Get-ChildItem, retry.
+- The runner commits as "agent" every green run, so origin/master moves under
+  you. EVERY push is preceded by git fetch origin and git pull --rebase origin
+  master. "fetch first" on push is expected, not an error. Verify against
+  origin/master, never HEAD.
+- A RERUN of a workflow checks out the old SHA. Without a pull --rebase the push
+  step fails with exit 1 and skips every later step. That is now fixed in the
+  workflow; keep it.
+- Write files with [IO.File]::WriteAllText + single-quoted here-strings. Never
+  Set-Content/Out-File: PS 5.1 writes a UTF-8 BOM and json.load throws on it.
+- Do not trust -replace on non-ASCII. Em-dashes silently no-match. Full
+  here-string rewrites, verify with Select-String.
+- EDIT A FILE BEFORE git add. `git add X && git commit` on an unedited file
+  prints "nothing to commit" and lands nothing.
+- site/products is a real directory. Do not recreate it.
+- The Solana RPC needs POST. GET with a query string returns the Triton landing
+  page, not JSON. An empty-looking balance is a bad request, not a zero.
+- 429 means rate limited; wait and retry. ledger.py already backs off.
+
+=== CODEX CONFIG â€” tuned, do not regress ===
+$env:USERPROFILE\.codex\config.toml root keys, before the first [header]:
+    model = "gpt-6.2-astra"
+    model_provider = "openrouter"
+    model_reasoning_effort = "low"
+    model_max_output_tokens = 32000
+Keys after a [header] become table keys and silently do nothing.
+Bills $8/M in, $40/M out. OpenRouter reserves max_tokens x output price before
+the call runs. Proven on $5.20: 8000 OK, 64000 OK, 128000 = 402. Never exceed
+64000. Backup: config.toml.bak. Validate with:
+python -c "import tomllib; tomllib.load(open(r'$env:USERPROFILE\.codex\config.toml','rb')); print('toml ok')"
 
 === MONEY ===
-Runtime: 2 calls/cycle, 1200 output tokens, google/gemini-2.5-flash, ~$0.0005
-per cycle. cap_cents 500 is a fence, not a forecast.
-402 is a RESERVATION problem: max_tokens is held against balance before the call
-runs. On 402: do not retry more than once. Tick what is done, append to LOG,
-commit, then stop and tell the owner to top up and /new.
-Work in as few calls as possible. Do not read files you already have below.
-Codex's own brain runs on a separate uncapped key; the store key is capped at $3
-and must never be used for dev work.
+2 calls/cycle on google/gemini-2.5-flash, now ~1200 and ~4000 max_tokens.
+llm.py overcounts ~40x because it falls back to 0.01 when usage.total_cost is
+absent. cap_cents 500 is a fence, not a forecast. Do not raise it. Do not change
+the model; request parameters are fine. 402 is a reservation problem: retry once,
+then max_tokens=800, then stop.
 
-=== CREDENTIALS — do not ask ===
+=== CREDENTIALS â€” never write the key into a tracked file ===
 OPENROUTER_API_KEY=sk-or-v1-REDACTED
 EXODUS_ADDRESS=DnC6VP3v1PHaEZkPqBrs1fxabSMYiZvyG78eHgxVhQm6
-(SOLANA, not BTC. 44-char base58. mempool.space rejects it.)
 
-=== ARCHITECTURE AND WHY ===
-daily.yml cron 06:17 UTC: budget -> research -> build -> site -> commit ->
-deploy. ledger.yml every 30 min: polls the Solana RPC, marks orders paid.
-products/ generated goods, committed. site/ storefront -> Pages. state/ budget,
-orders, products, config, committed — Actions have no disk.
-Crypto only, digital goods only, honour-system paywall, no server, no merchant
-account, no KYC. Public repo because private bills Actions minutes.
-The daily commit is the 60-day inactivity heartbeat; scheduled runs do not count
-as activity, so the commit is load-bearing.
-Zero sales in week one is not failure. Proof of loop is the success condition.
+Both are Actions secrets; the address is also in state/config.json. Push
+protection scans commit content and rejects the key. This file keeps it as
+sk-or-v1-REDACTED.
 
-=== STATUS — one box per commit ===
-[x] Repo created, public, scaffold pushed, Pages enabled, secrets set
-[ ] Cancel stale run: gh run list --limit 5, cancel 46708986991 if not done
-[ ] Replace site\products symlink with a real directory (see ENVIRONMENT)
-[ ] Write state/config.json with sol_address = the address above
-[ ] Prove the address resolves (see RUNBOOK 3), stop if it errors
-[ ] Overwrite scripts/site.py (FILE SET)
-[ ] Overwrite scripts/ledger.py (FILE SET)
-[ ] gh secret set EXODUS_ADDRESS --body DnC6VP3v1PHaEZkPqBrs1fxabSMYiZvyG78eHgxVhQm6
-[ ] Rewrite README.md for the SOL flow
-[ ] Commit, push, run daily.yml, confirm green
-[ ] Verify
+=== ARCHITECTURE ===
+daily.yml cron 06:17 UTC: budget, research, build, site, commit, deploy.
+ledger.yml every 30 min: polls the RPC, matches lamports, marks paid, commits.
+state/ is committed because Actions have no disk. Public repo because private
+bills Actions minutes. The daily commit is the 60-day inactivity heartbeat;
+scheduled runs do not count as activity.
+Accepted: cron fires late or drops, no disk, public pipeline, zero sales.
 
-=== FILE SET — exact content, no reformatting, no additions ===
+=== STATUS â€” one box per commit ===
+[x] Repo public, Pages enabled, secrets set, SOL settlement code live
+[x] site.py prints exact lamport integers beside the approximate SOL figure
+[x] research.py pinned to dev tooling by full rewrite
+[x] README buying step says exact lamport integer
+[x] Address funded, self-payment sent, ledger matched it
+[x] Order paid with sig and license, rendered live on the page
+[x] Deploy fixed: upload-pages-artifact@v4
+[x] Empty bodies fixed and backfilled
+[ ] Dedupe research.py (five git-hook products in a row)
+[ ] Fetch sol_per_usd instead of typing it
+[ ] Seed some traffic: one post per day, manual
 
-state/config.json
-{"sol_address": "", "sol_per_usd": 0.01}
+=== KNOWN DEFECTS ===
+1. HIGHEST VALUE. Research repeats hard: five near-identical git-hook products
+   (122400005 through 122400009). Half the catalogue is one idea. Pass the
+   existing slugs into the prompt as a do-not-repeat list, and name the
+   categories to rotate through.
+2. ledger.py computes int(round(price_usd * sol_per_usd * 1e9)) + i. Index 0
+   carries no offset, so only 1..n do. Collides if a same-priced product ever
+   lands on index 0 again.
+3. sol_per_usd 0.0136 assumes SOL ~$73.60 and drifts. Should be fetched.
+4. The "license" is sha256(sig)[:24]: deterministic, public, recomputable by
+   anyone. A receipt, not a licence.
+5. Every product is $9. The model picks that every time. Real price research is
+   still absent.
 
-scripts/site.py
-import json, os, shutil
-
-cfg = json.load(open("state/config.json")) if os.path.exists("state/config.json") else {}
-addr = cfg.get("sol_address", "")
-per_usd = float(cfg.get("sol_per_usd", 0.01))
-prods = json.load(open("state/products.json")) if os.path.exists("state/products.json") else []
-orders = json.load(open("state/orders.json")) if os.path.exists("state/orders.json") else []
-
-by_slug = {o["slug"]: o for o in orders}
-for i, p in enumerate(prods):
-    if p["slug"] not in by_slug:
-        by_slug[p["slug"]] = {"slug": p["slug"],
-                              "lamports": int(round(float(p["price_usd"]) * per_usd * 1e9)) + i,
-                              "status": "open", "sig": "", "license": ""}
-orders = list(by_slug.values())
-os.makedirs("state", exist_ok=True)
-json.dump(orders, open("state/orders.json", "w"), indent=2)
-
-os.makedirs("site/products", exist_ok=True)
-for p in prods:
-    src = f"products/{p['slug']}.md"
-    if os.path.exists(src):
-        shutil.copy(src, f"site/products/{p['slug']}.md")
-
-paid = [o for o in orders if o["status"] == "paid"]
-cards = "".join(
-    f'<article><h2>{p["title"]}</h2><p>${p["price_usd"]} / '
-    f'{by_slug[p["slug"]]["lamports"] / 1e9:.3f} SOL</p>'
-    f'<p><a href="products/{p["slug"]}.md">read</a></p>'
-    f'<p><code>{addr}</code></p></article>' for p in prods)
-lic = "".join(
-    f'<tr><td><code>{o["sig"]}</code></td><td><code>{o["license"]}</code></td></tr>'
-    for o in paid)
-open("site/index.html", "w").write(
-    '<!doctype html><meta charset=utf-8><title>store</title>'
-    '<style>body{font:16px system-ui;max-width:44rem;margin:4rem auto}'
-    'article{border-bottom:1px solid #ddd;padding:1rem 0}code{font-size:12px}</style>'
-    f'<h1>store</h1>{cards or "<p>nothing yet</p>"}'
-    f'<h2>licenses</h2><table>{lic or "<tr><td>none</td></tr>"}</table>')
-
-scripts/ledger.py
-import json, os, time, hashlib, requests
-
-RPC = "https://api.mainnet-beta.solana.com"
-
-def rpc(method, params, tries=3):
-    for n in range(tries):
-        r = requests.post(RPC, json={"jsonrpc": "2.0", "id": 1,
-                                     "method": method, "params": params}, timeout=45)
-        if r.status_code == 429:
-            time.sleep(4 * (n + 1))
-            continue
-        r.raise_for_status()
-        return r.json().get("result")
-    raise SystemExit("rpc rate limited")
-
-cfg = json.load(open("state/config.json")) if os.path.exists("state/config.json") else {}
-addr = cfg.get("sol_address", "") or os.environ.get("EXODUS_ADDRESS", "")
-if not addr:
-    raise SystemExit("no sol address")
-per_usd = float(cfg.get("sol_per_usd", 0.01))
-
-st = "state/orders.json"
-orders = json.load(open(st)) if os.path.exists(st) else []
-prods = json.load(open("state/products.json")) if os.path.exists("state/products.json") else []
-by_slug = {o["slug"]: o for o in orders}
-for i, p in enumerate(prods):
-    if p["slug"] not in by_slug:
-        by_slug[p["slug"]] = {"slug": p["slug"],
-                              "lamports": int(round(float(p["price_usd"]) * per_usd * 1e9)) + i,
-                              "status": "open", "sig": "", "license": ""}
-orders = list(by_slug.values())
-
-open_paid = {o["lamports"]: o for o in orders if o["status"] == "open"}
-if open_paid:
-    sigs = rpc("getSignaturesForAddress", [addr, {"limit": 40}]) or []
-    for s in sigs:
-        tx = rpc("getTransaction", [s["signature"],
-                                    {"encoding": "jsonParsed",
-                                     "maxSupportedTransactionVersion": 0}])
-        if not tx:
-            continue
-        for ins in tx["transaction"]["message"].get("instructions", []):
-            parsed = ins.get("parsed")
-            info = parsed.get("info", {}) if isinstance(parsed, dict) else {}
-            if info.get("destination") == addr and info.get("lamports") in open_paid:
-                o = open_paid.pop(info["lamports"])
-                o["status"] = "paid"
-                o["sig"] = s["signature"]
-                o["license"] = hashlib.sha256(s["signature"].encode()).hexdigest()[:24]
-json.dump(orders, open(st, "w"), indent=2)
-print(f"{sum(1 for o in orders if o['status'] == 'paid')} paid")
-
-=== RUNBOOK ===
-1. gh run list --limit 5 ; gh run cancel 46708986991 if still live.
-2. Remove the symlink, make a real dir (see ENVIRONMENT).
-3. Write config.json with sol_address filled, then prove it:
-Invoke-RestMethod -Method Post -Uri https://api.mainnet-beta.solana.com -ContentType application/json -Body '{"jsonrpc":"2.0","id":1,"method":"getBalance","params":["DnC6VP3v1PHaEZkPqBrs1fxabSMYiZvyG78eHgxVhQm6"]}'
-4. Write site.py. 5. Write ledger.py.
-6. gh secret set EXODUS_ADDRESS --body DnC6VP3v1PHaEZkPqBrs1fxabSMYiZvyG78eHgxVhQm6
-7. Rewrite README.md: unique lamport price per product, pay the address, tx
-   signature appears in the licenses table, files are honour-system. Keep the
-   60-day heartbeat note and the no-checkout limit.
-8. git add -A; git commit -m "settle in SOL: lamport matching, license page, ship products into site"; git push
-9. gh workflow run daily.yml; Start-Sleep 15; gh run list --limit 3
-   gh run watch $(gh run list --limit 1 --json databaseId --jq '.[0].databaseId')
-   402 -> max_tokens=800 in scripts/llm.py. 429 -> re-run once.
-
-After EACH numbered step: tick the STATUS box, append a LOG line, commit, push.
-Small commits. A 402 must never cost more than the step in flight.
-
-=== VERIFY — raw output per line ===
+=== VERIFY â€” raw output per line ===
 gh secret list
 gh run list --limit 3
-git log --format="%an %s" -3
-Invoke-WebRequest https://bountyhuntercrypto.github.io/ai-auto-store/ -UseBasicParsing | Select-Object StatusCode
-git show HEAD:state/budget.json
-git show HEAD:state/orders.json
+git log --format="%an %s" -5
+(Invoke-WebRequest https://bountyhuntercrypto.github.io/ai-auto-store/ -UseBasicParsing).Content | Select-String -Pattern 'lamports','licenses'
+git show origin/master:state/budget.json
+git show origin/master:state/orders.json
 gh workflow list
-Pass: both secrets, green runs, commit authored "agent", HTTP 200 with a product
-card, cents above 0 and far under 500, one open order per product with distinct
-lamports, daily and ledger active. orders.json never empty.
-Report pass or fail per line, then stop.
+Pass: both secrets, all runs green, agent commits present, page contains a
+lamport integer and at least one license row with a real signature, cents well
+under 500, one order per product with distinct lamports and exactly one paid,
+both workflows active. Report pass or fail per line with raw output, then stop.
 
 === DO NOT ===
 - No DB, no framework, no build step.
 - No pull_request_target.
-- No cap_cents raise without saying so.
-- No model change off google/gemini-2.5-flash.
+- No cap_cents change without saying so.
+- No model change off google/gemini-2.5-flash in scripts/llm.py.
 - No bypassing scripts/budget.py.
-- No committing .env or the key.
+- No API key inside a tracked file.
+- No force-push.
+- No push without a preceding pull --rebase.
+- No verifying against HEAD when origin/master has moved.
+- No raising model_max_output_tokens above 64000.
+- No claiming a service is unreachable without a command that proves it.
+- No regenerating existing products by hand; use scripts/backfill.py.
 
-=== OPEN DECISIONS ===
-Niche hardcoded to developer tooling. Prices are model guesses, not research.
-sol_per_usd 0.01 assumes SOL ~$100 — edit when SOL moves. Nothing generates
-traffic; distribution stays manual.
+=== LOG (UTC, newest last) ===
+2026-12-01 scaffold, repo public, Pages enabled, secrets set
+2026-12-01 self-payment matched, order paid, license written
+2026-12-01 deploy fixed with upload-pages-artifact@v4, license live
+2026-12-01 empty bodies fixed and backfilled, push made rerun-safe

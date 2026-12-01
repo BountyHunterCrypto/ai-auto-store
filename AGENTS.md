@@ -8,3 +8,5 @@
 - Work only from %LOCALAPPDATA%\ai-auto-store. It is the repo root.
 - Every command starts with cd /d "%LOCALAPPDATA%\ai-auto-store" & unless already there.
 - Never start a command with a backslash.
+
+- The runner commits on every green run. Always git fetch origin and git pull --rebase origin master before any push. A rejected push is expected, not an error.

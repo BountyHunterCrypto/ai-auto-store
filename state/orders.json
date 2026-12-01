@@ -131,5 +131,12 @@
     "status": "open",
     "sig": "",
     "license": ""
+  },
+  {
+    "slug": "http-tls-debug-shell-snippets",
+    "lamports": 124308020,
+    "status": "open",
+    "sig": "",
+    "license": ""
   }
 ]

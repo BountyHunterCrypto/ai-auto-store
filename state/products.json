@@ -93,5 +93,10 @@
     "slug": "psqlrc-power-user-cli-config",
     "title": "Power-User PostgreSQL CLI Config (~/.psqlrc)",
     "price_usd": 9
+  },
+  {
+    "slug": "http-tls-debug-shell-snippets",
+    "title": "HTTP, TLS & Webhook Debugging Shell Snippets (.sh)",
+    "price_usd": 9
   }
 ]

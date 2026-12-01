@@ -1,13 +1,14 @@
 {
-  "slug": "psqlrc-power-user-cli-config",
-  "title": "Power-User PostgreSQL CLI Config (~/.psqlrc)",
-  "buyer": "Backend and full-stack developers who regularly query, debug, and inspect PostgreSQL databases from the terminal",
+  "slug": "http-tls-debug-shell-snippets",
+  "title": "HTTP, TLS & Webhook Debugging Shell Snippets (.sh)",
+  "buyer": "Working backend, full-stack, and DevOps developers who regularly debug APIs, SSL certificates, CORS issues, and webhook payloads from the terminal",
   "price_usd": 9,
   "sections": [
-    "Environment-Aware Prompts & Transaction Status Indicators",
-    "Readable Output Formatting, Null Markers & Query Timing",
-    "Per-Database History & Tab-Completion Tuning",
-    "Built-In Diagnostic Macros (:locks, :queries, :bloat, :indexes)",
-    "Quick Install & Safe Local/Staging/Prod Usage Notes"
+    "DNS, TCP, TLS & TTFB Timing Breakdown Wrapper (curl-trace)",
+    "SSL/TLS Certificate Chain, Expiry & SAN Inspector (cert-check)",
+    "CORS Preflight & Response Header Diffing Function (cors-check)",
+    "Retry, Rate-Limit & Status-Code Burst Tester (http-probe)",
+    "Zero-Dependency Local Webhook & Request Echo Listener (webhook-echo)",
+    "JSON Payload Pretty-Print, Auth Header Masking & Safe History Logging"
   ]
 }

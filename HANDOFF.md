@@ -1739,3 +1739,4 @@ fail per line with raw output, then stop.
 2026-12-01 local buy.json reverted to 21 keys against an unpulled origin; restore
   needed
 2026-12-01 68da268 reconciled buy.json and documented both payment rails. A stale local edit regressed the map to 21 keys; restoring the committed file recovered all 23 keys for 23 products.
+2026-12-02 salt verified by visual character check against the Bitwarden note, Documents txt removed

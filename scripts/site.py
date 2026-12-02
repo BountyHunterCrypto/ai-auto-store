@@ -1,37 +1,17 @@
-import json, os, shutil
+import json, os, subprocess, hmac, hashlib
 
-cfg = json.load(open("state/config.json")) if os.path.exists("state/config.json") else {}
+cfg = json.load(open("state/config.json", encoding="utf-8")) if os.path.exists("state/config.json") else {}
 addr = cfg.get("sol_address", "")
 per_usd = float(cfg.get("sol_per_usd", 0.0136))
+prods = json.load(open("state/products.json", encoding="utf-8")) if os.path.exists("state/products.json") else []
+orders = json.load(open("state/orders.json", encoding="utf-8")) if os.path.exists("state/orders.json") else []
+buy = json.load(open("state/buy.json", encoding="utf-8")) if os.path.exists("state/buy.json") else {}
+salt = os.environ["PAGE_KEY_SALT"]
+if not salt:
+    raise SystemExit("PAGE_KEY_SALT is empty")
 
-
-def _sol_usd():
-    import requests
-    try:
-        r = requests.get("https://api.coingecko.com/api/v3/simple/price",
-                         params={"ids": "solana", "vs_currencies": "usd"}, timeout=20)
-        r.raise_for_status()
-        return float(r.json()["solana"]["usd"])
-    except Exception:
-        r = requests.get("https://api.binance.com/api/v3/ticker/price",
-                         params={"symbol": "SOLUSDT"}, timeout=20)
-        r.raise_for_status()
-        return float(r.json()["price"])
-
-
-try:
-    _usd = _sol_usd()
-    if _usd > 0:
-        per_usd = round(1.0 / _usd, 6)
-        cfg["sol_per_usd"] = per_usd
-        os.makedirs("state", exist_ok=True)
-        json.dump(cfg, open("state/config.json", "w"), indent=2)
-        print(f"sol ${_usd:.2f} -> {per_usd:.6f} SOL/USD")
-except Exception as e:
-    print(f"price fetch failed, keeping {per_usd:.6f}: {e}")
-
-prods = json.load(open("state/products.json")) if os.path.exists("state/products.json") else []
-orders = json.load(open("state/orders.json")) if os.path.exists("state/orders.json") else []
+def key_for(slug):
+    return hmac.new(salt.encode(), slug.encode(), hashlib.sha256).hexdigest()[:32]
 
 by_slug = {o["slug"]: o for o in orders}
 for i, p in enumerate(prods):
@@ -41,26 +21,51 @@ for i, p in enumerate(prods):
                               "status": "open", "sig": "", "license": ""}
 orders = list(by_slug.values())
 os.makedirs("state", exist_ok=True)
-json.dump(orders, open("state/orders.json", "w"), indent=2)
+json.dump(orders, open("state/orders.json", "w", encoding="utf-8"), indent=2)
 
 os.makedirs("site/products", exist_ok=True)
 for p in prods:
     src = f"products/{p['slug']}.md"
-    if os.path.exists(src):
-        shutil.copy(src, f"site/products/{p['slug']}.md")
+    if not os.path.exists(src):
+        continue
+    subprocess.run(["openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-salt", "-a", "-A",
+                    "-in", src, "-out", f"site/products/{p['slug']}.md",
+                    "-pass", f"pass:{key_for(p['slug'])}"], check=True)
 
 paid = [o for o in orders if o["status"] == "paid"]
-cards = "".join(
-    f'<article><h2>{p["title"]}</h2><p>${p["price_usd"]} / '
-    f'{by_slug[p["slug"]]["lamports"]} lamports (~{by_slug[p["slug"]]["lamports"] / 1e9:.3f} SOL)</p>'
-    f'<p><a href="products/{p["slug"]}.md">read</a></p>'
-    f'<p><code>{addr}</code></p></article>' for p in prods)
+cards = ""
+for p in prods:
+    o = by_slug[p["slug"]]
+    src = f"products/{p['slug']}.md"
+    prev = ""
+    if os.path.exists(src):
+        prev = open(src, encoding="utf-8").read()[:1200]
+        prev = prev.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    url = buy.get(p["slug"], "")
+    button = (f'<a class="buy" href="{url}">Buy ${p["price_usd"]} — card</a>'
+              if url else f'<span class="buy">set buy link (${p["price_usd"]})</span>')
+    cards += (f'<article><h2>{p["title"]}</h2>'
+              f'<p class="pay">${p["price_usd"]} / {o["lamports"]} lamports / '
+              f'{o["lamports"] / 1e9:.6f} SOL</p>'
+              f'<p>{button} <a href="products/{p["slug"]}.md">encrypted file</a></p>'
+              f'<details><summary>preview</summary><pre>{prev}</pre></details>'
+              f'<p class="how">Decrypt after paying:<br><code>openssl enc -d -aes-256-cbc '
+              f'-pbkdf2 -a -A -in FILE.md -pass pass:KEY</code></p>'
+              f'<p class="how">or send exactly {o["lamports"]} lamports to '
+              f'<code>{addr}</code></p></article>')
+
 lic = "".join(
-    f'<tr><td><code>{o["sig"]}</code></td><td><code>{o["license"]}</code></td></tr>'
-    for o in paid)
-open("site/index.html", "w").write(
+    f'<tr><td><code>{o["sig"]}</code></td><td><code>{o["license"]}</code></td>'
+    f'<td><code>{key_for(o["slug"])}</code></td></tr>' for o in paid)
+
+open("site/index.html", "w", encoding="utf-8").write(
     '<!doctype html><meta charset=utf-8><title>store</title>'
-    '<style>body{font:16px system-ui;max-width:44rem;margin:4rem auto}'
-    'article{border-bottom:1px solid #ddd;padding:1rem 0}code{font-size:12px}</style>'
-    f'<h1>store</h1>{cards or "<p>nothing yet</p>"}'
+    '<style>body{font:16px system-ui;max-width:46rem;margin:3rem auto;padding:0 1rem}'
+    'article{border-bottom:1px solid #ddd;padding:1.2rem 0}'
+    'pre{background:#f6f6f6;padding:.8rem;overflow-x:auto;font-size:12px}'
+    '.buy{background:#111;color:#fff;padding:.5rem .9rem;border-radius:4px;'
+    'text-decoration:none;display:inline-block}code{font-size:11px}'
+    '.pay{font-weight:600;margin:.3rem 0}.how{color:#666;font-size:12px}</style>'
+    f'<h1>store</h1><p class="how">Digital goods for developers. Card or SOL.</p>'
+    f'{cards or "<p>nothing yet</p>"}'
     f'<h2>licenses</h2><table>{lic or "<tr><td>none</td></tr>"}</table>')

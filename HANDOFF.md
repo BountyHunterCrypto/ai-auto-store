@@ -1741,3 +1741,5 @@ fail per line with raw output, then stop.
 2026-12-01 68da268 reconciled buy.json and documented both payment rails. A stale local edit regressed the map to 21 keys; restoring the committed file recovered all 23 keys for 23 products.
 2026-12-02 salt verified by visual character check against the Bitwarden note, Documents txt removed
 2026-12-02 Bitwarden account created; note PAGE_KEY_SALT holds the correct 64-char value, verified character-for-character against the HANDOFF line
+
+2026-12-02 SOL-only storefront: exact-amount Solana Pay QR codes and copy buttons. Owner buy-link map dormant.

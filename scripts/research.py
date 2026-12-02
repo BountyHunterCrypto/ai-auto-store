@@ -20,8 +20,9 @@ PROMPT = (
     f"any of them:\n{existing}\n\n"
     f"Choose from these categories, preferring the ones least represented above: "
     f"{', '.join(CATEGORIES)}. Avoid git hooks unless nothing else is left.\n\n"
+    "Price between 2 and 4 USD inclusive; choose 2 or 3 unless the product is large. "
     "Reply as JSON only: "
-    '{"slug":"kebab-case","title":"...","buyer":"...","price_usd":9,'
+    '{"slug":"kebab-case","title":"...","buyer":"...","price_usd":2,'
     '"sections":["...","..."]}')
 
 brief = None
@@ -49,7 +50,7 @@ for budget in (9000, 16000, 16000):
         continue
     cand["slug"] = slug
     cand.setdefault("buyer", "a working developer")
-    cand.setdefault("price_usd", 9)
+    cand.setdefault("price_usd", 2)
     cand.setdefault("sections", ["Overview", "Setup", "Usage", "Examples", "Checklist"])
     brief = cand
     break
@@ -57,5 +58,5 @@ for budget in (9000, 16000, 16000):
 if brief is None:
     raise SystemExit("research failed after retries")
 
-json.dump(brief, open("state/brief.json", "w"), indent=2)
+json.dump(brief, open("state/brief.json", "w", encoding="utf-8"), indent=2)
 print(f"brief ok: {brief['slug']}")

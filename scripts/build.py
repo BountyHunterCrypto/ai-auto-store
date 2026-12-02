@@ -44,5 +44,11 @@ os.makedirs("products", exist_ok=True)
 open(f"products/{slug}.md", "w", encoding="utf-8").write(f"# {title}\n\n{body}\n")
 meta = json.load(open("state/products.json")) if os.path.exists("state/products.json") else []
 meta.append({"slug": slug, "title": title, "price_usd": price})
+with open("state/buy.json", encoding="utf-8") as f:
+    buy = json.load(f)
+if slug not in buy:
+    buy[slug] = ""
+    with open("state/buy.json", "w", encoding="utf-8") as f:
+        json.dump(buy, f, indent=2)
 json.dump(meta, open("state/products.json", "w"), indent=2)
 print(f"product ok ({len(body)} chars)")

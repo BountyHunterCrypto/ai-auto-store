@@ -1,44 +1,28 @@
 # ai-auto-store
 
-A storefront that runs itself. A scheduled GitHub Action generates one developer
-tooling product a day, commits it, and publishes it to Pages. No server, no
-merchant account, no KYC, no laptop.
+Browse developer tools, read a preview, and choose a payment method on the [storefront](https://bountyhuntercrypto.github.io/ai-auto-store/).
 
-## Buying
+## Pay by card on Ko-fi
 
-Every product carries a unique lamport amount so a payment can be matched to
-exactly one order. The card shows the integer; the SOL figure beside it is
-rounded and will not match on its own.
+Choose **Buy — card** to open the product's Ko-fi listing. Ko-fi handles checkout and delivers the plaintext file. Card buyers never need a decryption key.
 
-1. Note the product's **exact lamport amount**.
-2. Send exactly that many lamports to the address printed on the card.
-3. The ledger workflow polls the chain every 30 minutes and marks the order
-   paid.
-4. The tx signature and your license hash appear in the licenses table.
+The owner supplies each product's Ko-fi shop URL in `state/buy.json`. Until a valid URL is set, the card shows a placeholder such as **set buy link ($3)**. The SOL option remains available.
+
+## Pay with SOL
+
+1. Copy the **exact lamport integer** and recipient address from the product card. The displayed SOL amount is rounded.
+2. Send exactly that many lamports to that address. The ledger checks the chain every 30 minutes and matches the amount to an open order.
+3. After the next storefront publish, find your transaction signature in the **licenses** table. Copy the decryption key beside the license.
+4. Download the product's **encrypted file**. Replace `FILE.md` with its filename and `KEY` with the published key.
+
+```sh
+openssl enc -d -aes-256-cbc -pbkdf2 -a -A -in FILE.md -out product.md -pass pass:KEY
+```
 
 ## The no-checkout limit
 
-Pages serves the files openly. Anyone can read a product without paying and
-nothing gates the download. Payment buys the licence, not the bytes. A real
-paywall needs a private repo and an API, which is not week one.
+GitHub Pages has no checkout or buyer accounts. Both payment options deliver the same product. Ko-fi delivers it directly, while SOL uses the encrypted copy and public receipt. The source files in `products/` remain plaintext in this public repository, so anyone can read them without paying.
 
 ## The 60-day heartbeat
 
-GitHub disables scheduled workflows after 60 days of repo inactivity, and
-scheduled runs do not count as activity. The daily product commit is therefore
-load-bearing: it keeps both workflows alive. Do not remove it.
-
-## Layout
-
-    .github/workflows/daily.yml   06:17 UTC: budget, research, build, site, commit, deploy
-    .github/workflows/ledger.yml  every 30 min: poll chain, mark paid
-    products/                     generated goods
-    site/                         storefront
-    state/                        budget, orders, products, config
-    scripts/                      the pipeline
-
-Runtime is about 2 cents per cycle on google/gemini-2.5-flash.
-`state/budget.json` caps at 500 cents as a fence, not a forecast.
-
-`state/config.json` holds `sol_per_usd`; it assumes SOL ~ $74. Edit it when SOL
-moves, or every price drifts with the market.
+GitHub disables scheduled workflows after 60 days of repository inactivity. Scheduled runs alone do not count as activity. The daily product commit and the watchdog's heartbeat commit keep the repository active.

@@ -19,5 +19,7 @@
   "ai-debugging-rca-prompt-kit": "",
   "psqlrc-power-user-cli-config": "",
   "http-tls-debug-shell-snippets": "",
-  "minimal-cli-dotfiles-bundle": ""
+  "minimal-cli-dotfiles-bundle": "",
+  "cicd-release-safety-checklist": "",
+  "nodejs-cjs-to-esm-migration-script": ""
 }

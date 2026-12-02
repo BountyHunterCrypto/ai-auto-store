@@ -1,4 +1,8 @@
-import json, os, subprocess, hmac, hashlib
+import json, os, subprocess, hmac, hashlib, shutil
+
+OPENSSL = shutil.which('openssl') or next((x for x in (r'C:\Program Files\Git\usr\bin\openssl.exe', r'C:\Program Files\Git\mingw64\bin\openssl.exe') if os.path.exists(x)), None)
+if not OPENSSL:
+    raise SystemExit('openssl not found; prepend Git\\usr\\bin to PATH')
 
 cfg = json.load(open("state/config.json", encoding="utf-8")) if os.path.exists("state/config.json") else {}
 addr = cfg.get("sol_address", "")
@@ -28,7 +32,7 @@ for p in prods:
     src = f"products/{p['slug']}.md"
     if not os.path.exists(src):
         continue
-    subprocess.run(["openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-salt", "-a", "-A",
+    subprocess.run([OPENSSL, "enc", "-aes-256-cbc", "-pbkdf2", "-salt", "-a", "-A",
                     "-in", src, "-out", f"site/products/{p['slug']}.md",
                     "-pass", f"pass:{key_for(p['slug'])}"], check=True)
 

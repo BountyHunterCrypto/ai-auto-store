@@ -173,5 +173,12 @@
     "status": "open",
     "sig": "",
     "license": ""
+  },
+  {
+    "slug": "ai-legacy-refactor-prompt-kit",
+    "lamports": 41001026,
+    "status": "open",
+    "sig": "",
+    "license": ""
   }
 ]

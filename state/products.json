@@ -123,5 +123,10 @@
     "slug": "jq-awk-log-triage-snippets",
     "title": "jq & awk JSON & Log Triage Shell Snippets (.sh)",
     "price_usd": 2
+  },
+  {
+    "slug": "ai-legacy-refactor-prompt-kit",
+    "title": "AI Legacy Codebase Mapping & Refactoring Prompt Kit (.md)",
+    "price_usd": 3
   }
 ]

@@ -1,13 +1,13 @@
 {
-  "slug": "jq-awk-log-triage-snippets",
-  "title": "jq & awk JSON & Log Triage Shell Snippets (.sh)",
-  "buyer": "Working backend, DevOps, and full-stack developers debugging JSON APIs, structured logs, and text streams in the terminal",
-  "price_usd": 2,
+  "slug": "ai-legacy-refactor-prompt-kit",
+  "title": "AI Legacy Codebase Mapping & Refactoring Prompt Kit (.md)",
+  "buyer": "Working developers inheriting unfamiliar codebases or safely refactoring brittle legacy modules",
+  "price_usd": 3,
   "sections": [
-    "Structured JSON Log Filtering & Field-Extraction Functions",
-    "API Payload Flattening, Diffing & Schema Inspection Snippets",
-    "awk Error-Rate, Status-Code & Latency Percentile Aggregators",
-    "NDJSON Stream & Multi-Line Stack Trace Slicers",
-    "Drop-In ~/.bashrc & ~/.zshrc Sourcing Guide with Examples"
+    "Codebase Architecture & Entry-Point Mapping Prompts",
+    "Hidden State, Side-Effect & Dependency Audit Prompts",
+    "Characterization Test Generation Before Editing",
+    "Seam Extraction & Incremental Refactoring Plans",
+    "Behavior-Preserving Diff & Regression Check Prompts"
   ]
 }

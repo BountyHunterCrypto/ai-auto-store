@@ -68,21 +68,25 @@ for p in prods:
 
 paid = [o for o in orders if o["status"] == "paid"]
 cards = ""
+sol_usd = 1 / per_usd
 for p in prods:
     o = by_slug[p["slug"]]
     src = f"products/{p['slug']}.md"
     prev = ""
     if os.path.exists(src):
-        prev = open(src, encoding="utf-8").read()[:1200]
+        prev = Path(src).read_text(encoding="utf-8")
+        if prev.startswith("# "):
+            prev = prev.partition("\n")[2]
+        prev = prev[:1200]
         prev = prev.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
     sol = f"{o['lamports'] / 1e9:.9f}"
+    usd = (o["lamports"] / 1e9) * sol_usd
     query = urlencode({"amount": sol, "label": p["title"], "message": p["slug"]}, quote_via=quote)
     uri = f"solana:{addr}?{query}"
     qr = qrcode.make(uri, image_factory=SVG)
     Path(f"site/products/{p['slug']}.svg").write_text(qr.to_string().decode("utf-8"), encoding="utf-8")
     cards += (f'<article><h2>{escape(p["title"])}</h2>'
-              f'<p class="pay">${p["price_usd"]} / {o["lamports"]} lamports / '
-              f'{o["lamports"] / 1e9:.6f} SOL</p>'
+              f'<p class="pay">{o["lamports"]} lamports / {sol} SOL / ≈ ${usd:.2f}</p>'
               f'<button class="copy" data-copy="{o["lamports"]}">copy amount</button> '
               f'<button class="copy" data-copy="{addr}">copy address</button>'
               f'<a href="{escape(uri, quote=True)}"><img class="qr" src="products/{p["slug"]}.svg" alt="scan to pay" loading="lazy"></a>'
@@ -108,7 +112,8 @@ open("site/index.html", "w", encoding="utf-8").write(
     '.pay{font-weight:600;margin:.3rem 0}.how{color:#666;font-size:12px}</style>'
     f'<h1>store</h1><p class="how">Digital goods for developers. Pay with SOL.</p>'
     f'{cards or "<p>nothing yet</p>"}'
-    f'<h2>licenses</h2><table>{lic or "<tr><td>none</td></tr>"}</table>'
+    '<h2>licenses</h2><table><tr><th>signature</th><th>license</th><th>key</th></tr>'
+    f'{lic or "<tr><td>none</td></tr>"}</table>'
     """<script>
 document.addEventListener("click", async event => {
     const button = event.target.closest(".copy");

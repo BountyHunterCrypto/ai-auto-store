@@ -113,5 +113,10 @@
     "slug": "nodejs-cjs-to-esm-migration-script",
     "title": "Node.js CommonJS-to-ESM Migration Scanner & Codemod Script (.mjs)",
     "price_usd": 2
+  },
+  {
+    "slug": "pydantic-v1-to-v2-migration-script",
+    "title": "Pydantic v1-to-v2 AST Migration & Audit Script (.py)",
+    "price_usd": 3
   }
 ]

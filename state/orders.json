@@ -159,5 +159,12 @@
     "status": "open",
     "sig": "",
     "license": ""
+  },
+  {
+    "slug": "pydantic-v1-to-v2-migration-script",
+    "lamports": 41544024,
+    "status": "open",
+    "sig": "",
+    "license": ""
   }
 ]

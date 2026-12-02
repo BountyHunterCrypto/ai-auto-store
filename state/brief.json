@@ -1,13 +1,13 @@
 {
-  "slug": "nodejs-cjs-to-esm-migration-script",
-  "title": "Node.js CommonJS-to-ESM Migration Scanner & Codemod Script (.mjs)",
-  "buyer": "Working JavaScript and TypeScript developers migrating legacy Node.js repositories from CommonJS to native ES Modules",
-  "price_usd": 2,
+  "slug": "pydantic-v1-to-v2-migration-script",
+  "title": "Pydantic v1-to-v2 AST Migration & Audit Script (.py)",
+  "buyer": "Python backend developers upgrading FastAPI or data-validation codebases from Pydantic v1 to v2",
+  "price_usd": 3,
   "sections": [
-    "CLI Entry Point & Dry-Run / Write Mode Flags",
-    "Repo Scanner for require(), module.exports, __dirname & Dynamic Imports",
-    "Extensionless Relative Import & JSON Import Detector",
-    "package.json Exports, Type & Engine Compatibility Auditor",
-    "Safe Mechanical Codemod Pass & JSON/Markdown Migration Report"
+    "CLI Runner with Dry-Run Diff & In-Place Rewrite Modes",
+    "AST Scanner for v1 Imports, BaseSettings, and Deprecated Methods",
+    "Automated Codemod for Validators, Root Validators, and Config Classes",
+    "Manual Review Flagging for Dynamic Models and Custom Serializers",
+    "Summary Migration Report Generator"
   ]
 }

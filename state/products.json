@@ -103,5 +103,10 @@
     "slug": "minimal-cli-dotfiles-bundle",
     "title": "Minimalist Developer Dotfiles Bundle (Single-File .sh Installer)",
     "price_usd": 9
+  },
+  {
+    "slug": "cicd-release-safety-checklist",
+    "title": "CI/CD Pipeline & Production Release Safety Checklist (.md)",
+    "price_usd": 3
   }
 ]

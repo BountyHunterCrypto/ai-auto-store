@@ -870,4 +870,14 @@ backup_target() {
   ensure_backup_dir
 
   if [ -e "$target" ] || [ -L "$target" ]; then
-    local rel="${target#"${</pre></details><p class="how">Decrypt after paying:<br><code>openssl enc -d -aes-256-cbc -pbkdf2 -a -A -in FILE.md -pass pass:KEY</code></p><p class="how">or send exactly 123966021 lamports to <code>DnC6VP3v1PHaEZkPqBrs1fxabSMYiZvyG78eHgxVhQm6</code></p></article><h2>licenses</h2><table><tr><td><code>1SoHXAWtZHkpXakbJJCmUpNPtKD4yUCDXTmFsfZFrFFoo8FGNLhhnWxS9e6GAkG2939CRuZgWrB5HUqwbxBCUTX</code></td><td><code>4e004ffcd858070e41ccf249</code></td><td><code>5217d2ef0639bd893446d474ab8b3d46</code></td></tr></table>
+    local rel="${target#"${</pre></details><p class="how">Decrypt after paying:<br><code>openssl enc -d -aes-256-cbc -pbkdf2 -a -A -in FILE.md -pass pass:KEY</code></p><p class="how">or send exactly 123966021 lamports to <code>DnC6VP3v1PHaEZkPqBrs1fxabSMYiZvyG78eHgxVhQm6</code></p></article><article><h2>CI/CD Pipeline & Production Release Safety Checklist (.md)</h2><p class="pay">$3 / 41322022 lamports / 0.041322 SOL</p><p><span class="buy">set buy link ($3)</span> <a href="products/cicd-release-safety-checklist.md">encrypted file</a></p><details><summary>preview</summary><pre># CI/CD Pipeline &amp; Production Release Safety Checklist (.md)
+
+
+## Trigger &amp; Branch Protection Hygiene
+
+- [ ] **Restrict Untrusted PR Triggers:** Never combine `pull_request_target` (or equivalent elevated-context triggers) with checking out and executing untrusted fork PR code.
+- [ ] **Enforce Default &amp; Release Branch Protections:** Require PR reviews (`&gt;= 1` or `2` for critical services), `CODEOWNERS` approval for sensitive paths (infra, auth, migrations, CI configs), and up-to-date status checks before merge.
+- [ ] **Lock Down Release Tags &amp; Branches:** Protect release tags (`v*`) and deployment branches (`main`, `release/*`) against force-pushes, deletions, and direct commits from non-automation actors.
+- [ ] **Prevent Bypass &amp; Self-Approval:** Disable admin bypass on branch protections and enforce separation of duties so PR authors cannot approve their own production promotion gates.
+- [ ] **Configure Concurrency &amp; Queuing:** Cancel superseded in-progress PR runs automatically, while queuing (never cancelling mid-flight) production deployment jobs using strict concurrency groups.
+- [ ] **Scope Path Filters Safely:** Ensure skipped jobs caused by path filters do not leave requir</pre></details><p class="how">Decrypt after paying:<br><code>openssl enc -d -aes-256-cbc -pbkdf2 -a -A -in FILE.md -pass pass:KEY</code></p><p class="how">or send exactly 41322022 lamports to <code>DnC6VP3v1PHaEZkPqBrs1fxabSMYiZvyG78eHgxVhQm6</code></p></article><h2>licenses</h2><table><tr><td><code>1SoHXAWtZHkpXakbJJCmUpNPtKD4yUCDXTmFsfZFrFFoo8FGNLhhnWxS9e6GAkG2939CRuZgWrB5HUqwbxBCUTX</code></td><td><code>4e004ffcd858070e41ccf249</code></td><td><code>5217d2ef0639bd893446d474ab8b3d46</code></td></tr></table>

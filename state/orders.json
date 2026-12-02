@@ -145,5 +145,12 @@
     "status": "open",
     "sig": "",
     "license": ""
+  },
+  {
+    "slug": "cicd-release-safety-checklist",
+    "lamports": 41322022,
+    "status": "open",
+    "sig": "",
+    "license": ""
   }
 ]

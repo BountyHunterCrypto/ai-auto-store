@@ -1035,8 +1035,8 @@ Accepted: cron fires late or drops, no disk, public pipeline.
 [x] PAGE_KEY_SALT created, DPAPI backup, local decrypt proven
 [x] Live: 22 previews, encrypted downloads, key on receipt 0 (46777221602)
 [x] DPAPI receipt_matches=True (64 chars); owner verified %USERPROFILE%\Documents\PAGE_KEY_SALT.txt byte-identical, match=True.
-[ ] site.py resolves openssl via shutil.which with Git fallbacks
-[ ] Run 46778041755 green; live file decrypts with the current salt
+[x] site.py resolves openssl via shutil.which with Git fallbacks (710f478)
+[x] Run 46778041755 green (cycle 1m38s, deploy 9s); github-pages artifact
 [ ] Owner pastes 22 Ko-fi item URLs into state/buy.json
 [ ] site.py: graceful missing salt, validate buy URL shape
 [ ] README rewritten for the two rails

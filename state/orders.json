@@ -152,5 +152,12 @@
     "status": "open",
     "sig": "",
     "license": ""
+  },
+  {
+    "slug": "nodejs-cjs-to-esm-migration-script",
+    "lamports": 27548023,
+    "status": "open",
+    "sig": "",
+    "license": ""
   }
 ]

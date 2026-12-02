@@ -880,4 +880,19 @@ backup_target() {
 - [ ] **Lock Down Release Tags &amp; Branches:** Protect release tags (`v*`) and deployment branches (`main`, `release/*`) against force-pushes, deletions, and direct commits from non-automation actors.
 - [ ] **Prevent Bypass &amp; Self-Approval:** Disable admin bypass on branch protections and enforce separation of duties so PR authors cannot approve their own production promotion gates.
 - [ ] **Configure Concurrency &amp; Queuing:** Cancel superseded in-progress PR runs automatically, while queuing (never cancelling mid-flight) production deployment jobs using strict concurrency groups.
-- [ ] **Scope Path Filters Safely:** Ensure skipped jobs caused by path filters do not leave requir</pre></details><p class="how">Decrypt after paying:<br><code>openssl enc -d -aes-256-cbc -pbkdf2 -a -A -in FILE.md -pass pass:KEY</code></p><p class="how">or send exactly 41322022 lamports to <code>DnC6VP3v1PHaEZkPqBrs1fxabSMYiZvyG78eHgxVhQm6</code></p></article><h2>licenses</h2><table><tr><td><code>1SoHXAWtZHkpXakbJJCmUpNPtKD4yUCDXTmFsfZFrFFoo8FGNLhhnWxS9e6GAkG2939CRuZgWrB5HUqwbxBCUTX</code></td><td><code>4e004ffcd858070e41ccf249</code></td><td><code>5217d2ef0639bd893446d474ab8b3d46</code></td></tr></table>
+- [ ] **Scope Path Filters Safely:** Ensure skipped jobs caused by path filters do not leave requir</pre></details><p class="how">Decrypt after paying:<br><code>openssl enc -d -aes-256-cbc -pbkdf2 -a -A -in FILE.md -pass pass:KEY</code></p><p class="how">or send exactly 41322022 lamports to <code>DnC6VP3v1PHaEZkPqBrs1fxabSMYiZvyG78eHgxVhQm6</code></p></article><article><h2>Node.js CommonJS-to-ESM Migration Scanner & Codemod Script (.mjs)</h2><p class="pay">$2 / 27548023 lamports / 0.027548 SOL</p><p><span class="buy">set buy link ($2)</span> <a href="products/nodejs-cjs-to-esm-migration-script.md">encrypted file</a></p><details><summary>preview</summary><pre># Node.js CommonJS-to-ESM Migration Scanner &amp; Codemod Script (.mjs)
+
+## CLI Entry Point &amp; Dry-Run / Write Mode Flags
+
+Save the five code blocks in this document sequentially into `cjs-to-esm.mjs` (`chmod +x cjs-to-esm.mjs`) and execute on Node.js `&gt;=18.19.0` (zero third-party dependencies).
+
+| Flag | Type | Default | Behavior |
+| :--- | :--- | :--- | :--- |
+| `--root &lt;dir&gt;` | `string` | `.` | Target repository root to scan |
+| `--dry-run` | `boolean` | `true` | Analyze and emit diff previews/reports without mutating repo files |
+| `--write` | `boolean` | `false` | Apply safe mechanical codemods to source files (`--dry-run` disabled) |
+| `--codemod-pkg` | `boolean` | `false` | With `--write`, patch `package.json` (`"type": "module"`, `engines.node`) |
+| `--ext &lt;csv&gt;` | `string` | `.js,.jsx,.mjs,.cjs,.ts,.tsx,.mts,.cts` | File extensions included in repo scan |
+| `--ignore &lt;csv&gt;` | `string` | `node_modules,.git,dist,build,coverage,.next` | Directory names pruned during walk |
+| `--report-json &lt;path&gt;` | `string` | `esm-migration-report.json` | Output path for machine-readable migration report |
+| `--report-md &lt;path&gt;` | `string` | `ESM_MIGRATION_REPORT.md` | Output path for Markdown mi</pre></details><p class="how">Decrypt after paying:<br><code>openssl enc -d -aes-256-cbc -pbkdf2 -a -A -in FILE.md -pass pass:KEY</code></p><p class="how">or send exactly 27548023 lamports to <code>DnC6VP3v1PHaEZkPqBrs1fxabSMYiZvyG78eHgxVhQm6</code></p></article><h2>licenses</h2><table><tr><td><code>1SoHXAWtZHkpXakbJJCmUpNPtKD4yUCDXTmFsfZFrFFoo8FGNLhhnWxS9e6GAkG2939CRuZgWrB5HUqwbxBCUTX</code></td><td><code>4e004ffcd858070e41ccf249</code></td><td><code>2a6d61e5ab14a8f9ac4032dc133ea7b7</code></td></tr></table>

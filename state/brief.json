@@ -1,14 +1,13 @@
 {
-  "slug": "cicd-release-safety-checklist",
-  "title": "CI/CD Pipeline & Production Release Safety Checklist (.md)",
-  "buyer": "Working software developers and DevOps-minded engineers shipping code through CI/CD pipelines",
-  "price_usd": 3,
+  "slug": "nodejs-cjs-to-esm-migration-script",
+  "title": "Node.js CommonJS-to-ESM Migration Scanner & Codemod Script (.mjs)",
+  "buyer": "Working JavaScript and TypeScript developers migrating legacy Node.js repositories from CommonJS to native ES Modules",
+  "price_usd": 2,
   "sections": [
-    "Trigger & Branch Protection Hygiene",
-    "Secret Management & Runner Isolation",
-    "Dependency Pinning & Supply-Chain Checks",
-    "Build Determinism & Cache Safety",
-    "Database & Stateful Deploy Gates",
-    "Canary, Rollback & Post-Deploy Verification"
+    "CLI Entry Point & Dry-Run / Write Mode Flags",
+    "Repo Scanner for require(), module.exports, __dirname & Dynamic Imports",
+    "Extensionless Relative Import & JSON Import Detector",
+    "package.json Exports, Type & Engine Compatibility Auditor",
+    "Safe Mechanical Codemod Pass & JSON/Markdown Migration Report"
   ]
 }

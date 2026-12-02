@@ -1038,7 +1038,7 @@ Accepted: cron fires late or drops, no disk, public pipeline.
 [x] site.py resolves openssl via shutil.which with Git fallbacks (710f478)
 [x] Run 46778041755 green (cycle 1m38s, deploy 9s); github-pages artifact
 [ ] Owner pastes 22 Ko-fi item URLs into state/buy.json
-[ ] site.py: graceful missing salt, validate buy URL shape
+[x] site.py: graceful missing salt, validate buy URL shape (isolated render: 1 valid link, 10 placeholders)
 [ ] README rewritten for the two rails
 [ ] Draft one traffic post per day, owner posts manually
 

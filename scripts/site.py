@@ -1,4 +1,4 @@
-import json, os, subprocess, hmac, hashlib, shutil
+import json, os, subprocess, hmac, hashlib, shutil, re
 
 OPENSSL = shutil.which('openssl') or next((x for x in (r'C:\Program Files\Git\usr\bin\openssl.exe', r'C:\Program Files\Git\mingw64\bin\openssl.exe') if os.path.exists(x)), None)
 if not OPENSSL:
@@ -10,9 +10,9 @@ per_usd = float(cfg.get("sol_per_usd", 0.0136))
 prods = json.load(open("state/products.json", encoding="utf-8")) if os.path.exists("state/products.json") else []
 orders = json.load(open("state/orders.json", encoding="utf-8")) if os.path.exists("state/orders.json") else []
 buy = json.load(open("state/buy.json", encoding="utf-8")) if os.path.exists("state/buy.json") else {}
-salt = os.environ["PAGE_KEY_SALT"]
+salt = os.environ.get("PAGE_KEY_SALT")
 if not salt:
-    raise SystemExit("PAGE_KEY_SALT is empty")
+    raise SystemExit("Set PAGE_KEY_SALT before generating the site.")
 
 def key_for(slug):
     return hmac.new(salt.encode(), slug.encode(), hashlib.sha256).hexdigest()[:32]
@@ -46,8 +46,9 @@ for p in prods:
         prev = open(src, encoding="utf-8").read()[:1200]
         prev = prev.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
     url = buy.get(p["slug"], "")
+    valid_url = isinstance(url, str) and re.fullmatch(r"https://ko-fi\.com/s/[A-Za-z0-9_-]+", url)
     button = (f'<a class="buy" href="{url}">Buy ${p["price_usd"]} — card</a>'
-              if url else f'<span class="buy">set buy link (${p["price_usd"]})</span>')
+              if valid_url else f'<span class="buy">set buy link (${p["price_usd"]})</span>')
     cards += (f'<article><h2>{p["title"]}</h2>'
               f'<p class="pay">${p["price_usd"]} / {o["lamports"]} lamports / '
               f'{o["lamports"] / 1e9:.6f} SOL</p>'

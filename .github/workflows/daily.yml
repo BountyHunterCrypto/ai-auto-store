@@ -18,7 +18,8 @@ jobs:
         run: python scripts/research.py
       - env: {OPENROUTER_API_KEY: '${{ secrets.OPENROUTER_API_KEY }}'}
         run: python scripts/build.py
-      - run: python scripts/site.py
+      - env: {PAGE_KEY_SALT: '${{ secrets.PAGE_KEY_SALT }}'}
+        run: python scripts/site.py
       - run: |
           git config user.name "agent"
           git config user.email "agent@users.noreply.github.com"

@@ -1743,3 +1743,6 @@ fail per line with raw output, then stop.
 2026-12-02 Bitwarden account created; note PAGE_KEY_SALT holds the correct 64-char value, verified character-for-character against the HANDOFF line
 
 2026-12-02 SOL-only storefront: exact-amount Solana Pay QR codes and copy buttons. Owner buy-link map dormant.
+
+[x] ledger.yml rebuilds and deploys when an order flips
+2026-12-02 Ledger publishes new receipts before committing paid state so a failed deployment remains retryable. Daily and ledger serialize storefront publishes.

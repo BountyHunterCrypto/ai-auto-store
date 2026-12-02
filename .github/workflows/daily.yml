@@ -3,13 +3,14 @@ on:
   schedule: [{cron: '17 6 * * *'}]
   workflow_dispatch:
 permissions: {contents: write, pages: write, id-token: write}
-concurrency: {group: daily, cancel-in-progress: false}
+concurrency: {group: storefront-publish, cancel-in-progress: false}
 jobs:
   cycle:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
+        with: {ref: master}
       - uses: actions/setup-python@v6
         with: {python-version: '3.12'}
       - run: pip install --quiet requests qrcode

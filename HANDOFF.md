@@ -377,3 +377,477 @@ Report pass or fail per line with raw output, then stop.
 2026-12-01 6f7f406 fixed all three; run 46752019554 green, live rate 0.013674,
   non-hook product with fresh lamports, single H1
 2026-12-01 Updated checkout to v5 and setup-python to v6. Pages v4 owns its upload-artifact pin.
+
+# HANDOFF — ai-auto-store — RESUME
+Read once, then work the first unchecked STATUS box. Do not summarise this back.
+Do not re-plan. Do not ask permission for anything listed.
+MODE: authenticated shell, execute. Never say "I can't accept credentials".
+
+OWNER: BountyHunterCrypto. Windows 11, PowerShell 5.1, Codex CLI.
+Repo BountyHunterCrypto/ai-auto-store, PUBLIC, branch master. Niche: developer
+tooling. Exodus holds a Solana receive address only; the job never touches it.
+
+=== WHERE THIS IS ===
+THE MACHINE IS FINISHED AND WARNING-FREE. Do not re-prove loop, settlement,
+deploy, bodies, dedupe, live rate, offset, heal path, issue path or the action
+migration. All are banked.
+
+Banked proof: self-payment of 122400000 lamports matched order 0, balance
+200000000 -> 199993650, a fee-only drop of exactly 6350. Order paid with
+signature 1SoHXAWtZHkpXakbJJCmUpNPtKD4yUCDXTmFsfZFrFFoo8FGNLhhnWxS9e6GAkG2939CRuZgWrB5HUqwbxBCUTX
+and license 4e004ffcd858070e41ccf249, live in the licenses table at
+https://bountyhuntercrypto.github.io/ai-auto-store/ . Twenty other orders open
+with distinct lamports. No collision, no false match.
+
+Heal + notify proven: 46763413503 cancelled -> watchdog 46763469197 -> issue #1
+-> replacement 46763489694 green. Issue closed. Actions fully on v5/v6
+(4dfb73d, 4d0bcad); run 46766113690 green with annotations cycle=[] deploy=[].
+Budget 54/500. Twenty-one products, orders 122400000 upward.
+
+=== THE CURRENT PROBLEM — the payment rail is decorative ===
+The site is honour-system and crypto-only. Clicking `read` serves the whole file,
+and products/ is public on github.com anyway, so nobody has a reason to pay. A
+stranger also needs a Solana wallet and a nine-decimal hand-typed amount. Zero
+sales to date.
+
+A static Pages site cannot gate. The only available lever is friction. Fix in
+flight: card checkout via Ko-fi shop links, inline plaintext previews, and
+AES-encrypted full files in site/products/ whose key is published in the
+licenses table only once an order is paid. products/ stays plaintext; only the
+site copy is encrypted. Static Pages cannot enforce, so the goal is that paying
+beats hunting the key, not that the key is secret.
+
+Pricing drops to a $2-4 band in research.py. On a $9 sale Gumroad takes 15.6%
+before processing and 35% on a $2 sale; Ko-fi is 5% flat. That is why card
+checkout goes through Ko-fi, not Gumroad, and why the band is $2-4.
+
+Existing 21 products keep $9 labels and frozen lamports, so their cards show a
+mismatch. Cosmetic, expected.
+
+=== CORE MECHANIC — read before touching anything ===
+No checkout, no processor in the repo. A sale is a transfer into
+state/config.json's address whose lamport amount equals an open order's lamport
+amount exactly. Money sitting in the address does nothing; only the right number
+matches. ledger.py requires info.destination == addr AND info.lamports in the
+open-order set. The address is the owner's own wallet, so tests are
+self-transfers: balance drops by the amount plus fee, then the amount returns,
+netting a fee-only drop of 6350.
+CRITICAL: both site.py and ledger.py mint lamports ONLY for slugs absent from
+orders.json. Once an order exists its lamports are frozen forever. Never rewrite
+them.
+
+=== HISTORY OF THE HARD PARTS — do not repeat these mistakes ===
+- A rerun checks out the old SHA. Always pull --rebase before push; deploy is
+  its own job because of it.
+- Push protection fired four times (API key twice, Stripe keys in generated
+  bodies once). Allow the unblock URL; build.py sanitises PEM, sk_live_,
+  sk_test_, sk-or-v1-, github_pat_, ghp_, xox[baprs]-, AIza before writing.
+- google/gemini-2.5-flash was RETIRED. llm.py pins ~google/gemini-flash-latest
+  (resolves to gemini-4-hydrogen, a THINKING model that burns the output budget
+  and returns finish_reason=length). The guard makes that a red run. research.py
+  and build.py both carry a (9000, 16000, 16000) ladder. Never remove them.
+- A -replace whose old string no longer exists is a SILENT no-op: ast.parse
+  still says syntax ok and Select-String matches the untouched line. Always
+  Select-String the INSERTED marker and require a known count.
+- THE WATCHDOG BUG, fixed twice: any query meaning "latest run" must be
+  ?status=completed. Dispatch is gated on an already_in_flight count query.
+- Codex 402s at model_max_output_tokens = 32000 because OpenRouter reserves
+  max_tokens x output price before the call. Lowered to 8000. Never above 64000.
+- BEFORE declaring an action bump impossible, check
+  github.com/actions/<name>/tags. A pinned SHA inside a composite action is not
+  the ceiling. That misdiagnosis cost a session.
+
+=== ENVIRONMENT ===
+- PowerShell 5.1 only. "$env:LOCALAPPDATA\ai-auto-store". %VAR% does not expand.
+  Never start with a backslash.
+- On failure: Get-Location, Get-ChildItem, retry.
+- origin/master moves under you (agent commits, watchdog heartbeats). EVERY push
+  is preceded by git fetch origin and git pull --rebase origin master. "fetch
+  first" is expected. Verify against origin/master, never HEAD.
+- [IO.File]::WriteAllText + single-quoted here-strings, UTF8Encoding($false).
+  Never Set-Content/Out-File (BOM breaks json.load on the runner).
+- Every Python write passes encoding="utf-8".
+- -replace with three args after the operator throws. Use Add-Content.
+- Em-dashes break -replace. ASCII slugs and hex are fine.
+- EDIT A FILE BEFORE git add or the commit prints "nothing to commit".
+- site/products is a real directory. Do not recreate it.
+- Solana RPC needs POST. GET with a query string returns the Triton page.
+- A red run saying "empty completion" is the guard working, not a crash.
+- 404 from OpenRouter = slug retired. 400 = malformed slug or placeholder.
+- Ten deploys an hour is the Pages ceiling.
+- `gh issue list` lags the search index. Use `gh issue view N --json state`.
+- A `cancelled` run is usually the owner's own heal test. Check the ID.
+
+=== CODEX CONFIG — tuned, do not regress ===
+$env:USERPROFILE\.codex\config.toml root keys, before the first [header]:
+    model = "gpt-6.2-astra"
+    model_provider = "openrouter"
+    model_reasoning_effort = "low"
+    model_max_output_tokens = 8000
+Keys after a [header] become table keys and silently do nothing.
+Backup at config.toml.bak2. Validate with:
+python -c "import tomllib;tomllib.load(open(r'$env:USERPROFILE\.codex\config.toml','rb'));print('toml ok')"
+
+=== MONEY ===
+2 calls/cycle, ladders on both. llm.py overcounts ~40x (falls back to 0.01 when
+usage.total_cost is absent). cap_cents 500 is a fence. Do not raise it. 402 is a
+reservation problem: retry once, then max_tokens=800, then stop and report.
+
+=== CREDENTIALS — never write the key into a tracked file ===
+OPENROUTER_API_KEY=[stored in Actions secrets]
+EXODUS_ADDRESS=DnC6VP3v1PHaEZkPqBrs1fxabSMYiZvyG78eHgxVhQm6
+Both are Actions secrets; the address is in state/config.json. Push protection
+scans commit content. Redact and commit --amend --no-edit, or allow the URL.
+
+=== ARCHITECTURE ===
+daily.yml cron 06:17 UTC: budget, research, build, site, commit, upload, deploy
+(job deploy, needs: cycle). ledger.yml every 30 min: poll, match, mark paid,
+commit. watchdog.yml every 6 hours: heartbeat, assess, heal, issue. state/ is
+committed because Actions have no disk. Public repo because private bills Actions
+minutes and private Pages needs Pro. The daily commit is the 60-day inactivity
+heartbeat; scheduled runs do not count as activity.
+Accepted: cron fires late or drops, no disk, public pipeline.
+
+=== STATUS — one box per commit ===
+[x] Repo public, Pages enabled, secrets set, SOL settlement code live
+[x] site.py prints exact lamport integers beside the approximate SOL figure
+[x] README buying step says exact lamport integer
+[x] Address funded, self-payment sent, ledger matched it
+[x] Order paid with sig and license, rendered live on the page
+[x] Model slug replaced with a live-200 slug, all bodies backfilled in utf-8
+[x] build.py sanitises credentials, utf-8, retry ladder, strips duplicate H1
+[x] research.py do-not-repeat list, category rotation, ladder, JSON validation
+[x] site.py fetches sol_per_usd live, binance fallback, writes config
+[x] Lamport offset i + 1 in BOTH files, proven and observed eleven times
+[x] watchdog.yml heal/heartbeat, deploy isolated, heal path proven three times
+[x] watchdog reads ?status=completed, issue path proven, issue #1 closed
+[x] checkout@v5 and setup-python@v6 across all three workflows (4dfb73d)
+[x] upload-pages-artifact@v5 and deploy-pages@v5, annotations zero (4d0bcad)
+[ ] state/buy.json scaffolded, owner pastes Ko-fi item URLs
+[ ] research.py price band 2-4 USD
+[ ] site.py: buy button, inline preview, AES-encrypted site copies
+[ ] ledger.py publishes decrypt key on a paid order
+[ ] One green run; encrypted file starts U2FsdGVkX1
+[ ] Decryption round-trips with the published key
+[ ] Seed some traffic: one post per day, manual
+
+=== KNOWN DEFECTS — highest value first ===
+1. No traffic. Twenty-one products, one buyer, and that buyer is the owner.
+2. Payment rail was decorative: read button served the file free. Being fixed.
+3. Every existing product is $9. New ones get $2-4; old ones keep $9 and frozen
+   lamports, so those cards show a price/SOL mismatch. Cosmetic.
+4. The "license" is sha256(sig)[:24]: deterministic, public, recomputable. A
+   receipt, not a licence.
+5. ~google/gemini-flash-latest costs 7.5e-06 per output token. Prove any new
+   slug with a live 200 first.
+6. Store-cron OpenRouter key has a lifetime limit; raise to $10 under a dollar.
+7. Watchdog re-dispatches at most once per 6 hours, one open issue max.
+8. The early catalogue is off-niche (five freelance-admin, six git-hook
+   variants). Kept deliberately.
+
+=== RUNBOOK ===
+1. Set-Location "$env:LOCALAPPDATA\ai-auto-store"; Get-Location; git fetch origin
+   git status -sb; git pull --rebase origin master
+2. gh run list --limit 10 and gh workflow list: all three active, last runs
+   green, no open `watchdog` issue.
+3. If an issue is open: read its log, fix the cause, close it, confirm with
+   gh issue view N --json state.
+4. Add-Content a LOG line, commit, fetch, rebase, push.
+5. Work the next unchecked box only.
+
+=== VERIFY — raw output per line ===
+gh secret list
+gh run list --limit 5
+git log --format="%an %s" -5
+gh run view <latest-daily-id>            (no ANNOTATIONS block)
+(Invoke-WebRequest https://bountyhuntercrypto.github.io/ai-auto-store/ -UseBasicParsing).Content | Select-String -Pattern 'class="buy"','lamports','licenses'
+(Invoke-WebRequest https://bountyhuntercrypto.github.io/ai-auto-store/products/psqlrc-power-user-cli-config.md -UseBasicParsing).Content.Substring(0,10)
+git show origin/master:state/budget.json
+git show origin/master:state/config.json
+git show origin/master:state/orders.json
+gh workflow list
+Pass: both secrets, all runs green, agent commits present, page has buy buttons
+and a license row with a real signature, served product starts U2FsdGVkX1, cents
+well under 500, one order per product with distinct lamports and exactly one
+paid, all three workflows active, zero annotations. Report pass or fail per line
+with raw output, then stop.
+
+=== DO NOT ===
+- No DB, no framework, no build step.
+- No pull_request_target.
+- No cap_cents change without saying so.
+- No model change off the pinned slug unless it dies, and prove the new one 200.
+- No "reasoning" key in the request body.
+- No bypassing scripts/budget.py.
+- No API key inside a tracked file.
+- No force-push.
+- No push without a preceding pull --rebase.
+- No verifying against HEAD when origin/master has moved.
+- No raising model_max_output_tokens above 64000.
+- No claiming a service is unreachable without a command that proves it.
+- No regenerating existing products by hand; use scripts/backfill.py.
+- No rewriting the lamports of an existing order.
+- No -replace edit without a Select-String proof.
+- No watchdog query on the newest run; always ?status=completed.
+- No declaring an action unupgradeable without checking its tags page.
+- Do not encrypt products/; only site/products/. The repo stays plaintext.
+- Do not reprice the existing 21 by hand.
+- Do not re-prove a banked mechanic; work the next box.
+
+=== LOG (UTC, newest last) ===
+2026-12-01 scaffold, repo public, Pages enabled, secrets set
+2026-12-01 self-payment matched, order paid, license written
+2026-12-01 gemini-2.5-flash retired, slug replaced after probing
+2026-12-01 all bodies written in utf-8; Stripe keys tripped push protection twice
+2026-12-01 build.py ladder and sanitiser landed, postgres product served 3193 bytes
+2026-12-01 6f7f406 fixed three stalled fixes; run 46752019554 green, live rate
+2026-12-01 lamport offset i+1 landed 16e7741, green, order 123066015 observed
+2026-12-01 watchdog and deploy isolation landed; cancel-heal path proven
+2026-12-01 watchdog issue path fixed to read ?status=completed; issue #1 filed
+2026-12-01 issue #1 closed after proof; heal+notify verified end to end
+2026-12-01 4dfb73d checkout@v5 x3, setup-python@v6 x2; Pages v4 warnings remained
+2026-12-01 4d0bcad upload-pages-artifact@v5, deploy-pages@v5; run 46766113690
+  green, annotations cycle=[] deploy=[], Node 20 fully cleared
+2026-12-01 diagnosed the payment rail as decorative; card checkout, previews and
+  encrypted files specced
+
+  # HANDOFF — ai-auto-store — RESUME
+Read once, then work the first unchecked STATUS box. Do not summarise this back.
+Do not re-plan. Do not ask permission for anything listed.
+MODE: authenticated shell, execute. Never say "I can't accept credentials".
+
+OWNER: BountyHunterCrypto. Windows 11, PowerShell 5.1, Codex CLI.
+Repo BountyHunterCrypto/ai-auto-store, PUBLIC, branch master. Niche: developer
+tooling. Exodus holds a Solana receive address only; the job never touches it.
+
+=== WHERE THIS IS ===
+THE MACHINE IS FINISHED AND WARNING-FREE. Do not re-prove loop, settlement,
+deploy, bodies, dedupe, live rate, offset, heal path, issue path or the action
+migration.
+
+Banked proof: self-payment of 122400000 lamports matched order 0, balance
+200000000 -> 199993650, a fee-only drop of exactly 6350. Order paid with
+signature 1SoHXAWtZHkpXakbJJCmUpNPtKD4yUCDXTmFsfZFrFFoo8FGNLhhnWxS9e6GAkG2939CRuZgWrB5HUqwbxBCUTX
+and license 4e004ffcd858070e41ccf249, live in the licenses table at
+https://bountyhuntercrypto.github.io/ai-auto-store/ . Twenty other orders open
+with distinct lamports. No collision, no false match.
+Heal + notify proven: 46763413503 cancelled -> watchdog 46763469197 -> issue #1
+-> replacement 46763489694 green. Issue closed. Actions on v5/v6 (4dfb73d,
+4d0bcad); run 46766113690 green, annotations cycle=[] deploy=[]. Budget 54/500.
+
+=== THE CURRENT PROBLEM — the payment rail is decorative ===
+Honour-system plus crypto-only. `read` served the whole file, products/ is public
+on github.com anyway, so nothing compelled payment, and a stranger needed a
+wallet and a nine-decimal hand-typed amount. Zero sales.
+
+A static Pages site cannot gate. The only lever is friction. Fix in flight: Ko-fi
+card links, inline plaintext previews, AES-encrypted copies in site/products/
+only, and the key published in the licenses table once an order is paid.
+products/ stays plaintext.
+
+KEYS ARE DERIVED, NOT STORED: key = HMAC(PAGE_KEY_SALT, slug)[:32]. An
+Actions-secret salt keeps key material out of the repo — daily.yml runs
+git add -A, so any key file would be published on the first green run and the
+encryption would be theatre again. Because the key is recomputable from the
+slug, site.py prints the key for any order already paid, so receipt 0 is covered
+with no ledger change. Rotation is cheap (ciphertext regenerates from plaintext)
+but breaks keys already handed to buyers.
+
+Pricing drops to a $2-4 band. Gumroad takes 15.6% on $9 and 35% on $2; Ko-fi is
+5% flat — that is why checkout is Ko-fi and why the band is low.
+
+Existing 21 keep $9 and frozen lamports, so those cards show a mismatch.
+Cosmetic, expected.
+
+=== CORE MECHANIC — read before touching anything ===
+No checkout, no processor. A sale is a transfer into state/config.json's address
+whose lamport amount equals an open order's lamport amount exactly. Money sitting
+in the address does nothing; only the right number matches. ledger.py requires
+info.destination == addr AND info.lamports in the open-order set. The address is
+the owner's own wallet, so tests are self-transfers: balance drops by the amount
+plus fee, then the amount returns, netting a fee-only drop of 6350.
+CRITICAL: site.py and ledger.py mint lamports ONLY for slugs absent from
+orders.json. Once an order exists its lamports are frozen forever.
+
+=== HISTORY OF THE HARD PARTS — do not repeat these mistakes ===
+- A rerun checks out the old SHA. Always pull --rebase before push; deploy is its
+  own job because of it.
+- Push protection fired four times (API key twice, Stripe keys in generated
+  bodies once). Allow the unblock URL; build.py sanitises PEM, sk_live_,
+  sk_test_, sk-or-v1-, github_pat_, ghp_, xox[baprs]-, AIza.
+- google/gemini-2.5-flash was RETIRED. llm.py pins ~google/gemini-flash-latest
+  (gemini-4-hydrogen, a THINKING model that burns the budget and returns
+  finish_reason=length). The guard makes that a red run. research.py and
+  build.py carry a (9000, 16000, 16000) ladder. Never remove them.
+- A -replace whose old string no longer exists is a SILENT no-op: ast.parse still
+  says syntax ok and Select-String matches the untouched line. Select-String the
+  INSERTED marker with a required count.
+- THE WATCHDOG BUG, fixed twice: any query meaning "latest run" must be
+  ?status=completed. Dispatch gated on an already_in_flight count query.
+- Codex 402s at model_max_output_tokens = 32000 because OpenRouter reserves
+  max_tokens x output price before the call. Lowered to 8000. Never above 64000.
+- BEFORE declaring an action bump impossible, check github.com/actions/<name>/tags.
+  A pinned SHA inside a composite action is not the ceiling.
+- A key file in a repo that does `git add -A` is a published key file. Derive,
+  do not store.
+
+=== ENVIRONMENT ===
+- PowerShell 5.1 only. "$env:LOCALAPPDATA\ai-auto-store". %VAR% does not expand.
+  Never start with a backslash.
+- On failure: Get-Location, Get-ChildItem, retry.
+- origin/master moves under you. EVERY push is preceded by git fetch origin and
+  git pull --rebase origin master. "fetch first" is expected. Verify against
+  origin/master, never HEAD.
+- [IO.File]::WriteAllText + single-quoted here-strings, UTF8Encoding($false).
+  Never Set-Content/Out-File (BOM breaks json.load on the runner).
+- Every Python write passes encoding="utf-8".
+- -replace with three args after the operator throws. Use Add-Content.
+- Em-dashes break -replace. ASCII slugs and hex are fine.
+- EDIT A FILE BEFORE git add or the commit prints "nothing to commit".
+- site/products is a real directory. Do not recreate it.
+- Solana RPC needs POST. GET with a query string returns the Triton page.
+- A red run saying "empty completion" is the guard working, not a crash.
+- 404 from OpenRouter = slug retired. 400 = malformed slug or placeholder.
+- Ten deploys an hour is the Pages ceiling.
+- `gh issue list` lags the search index. Use `gh issue view N --json state`.
+- A `cancelled` run is usually the owner's own heal test. Check the ID.
+
+=== CODEX CONFIG — tuned, do not regress ===
+$env:USERPROFILE\.codex\config.toml root keys, before the first [header]:
+    model = "gpt-6.2-astra"
+    model_provider = "openrouter"
+    model_reasoning_effort = "low"
+    model_max_output_tokens = 8000
+Keys after a [header] become table keys and silently do nothing.
+Backup at config.toml.bak2. Validate with:
+python -c "import tomllib;tomllib.load(open(r'$env:USERPROFILE\.codex\config.toml','rb'));print('toml ok')"
+
+=== MONEY ===
+2 calls/cycle, ladders on both. llm.py overcounts ~40x. cap_cents 500 is a fence.
+Do not raise it. 402 is a reservation problem: retry once, then max_tokens=800,
+then stop and report.
+
+=== CREDENTIALS — never write the key into a tracked file ===
+OPENROUTER_API_KEY=[stored in Actions secrets]
+EXODUS_ADDRESS=DnC6VP3v1PHaEZkPqBrs1fxabSMYiZvyG78eHgxVhQm6
+PAGE_KEY_SALT lives in Actions secrets. Local recovery copy: %LOCALAPPDATA%\ai-auto-store-PAGE_KEY_SALT.dpapi (Windows current-user DPAPI).
+All three are secrets; the address is also in state/config.json. Push protection
+scans commit content. Redact and commit --amend --no-edit, or allow the URL.
+
+=== ARCHITECTURE ===
+daily.yml cron 06:17 UTC: budget, research, build, site, commit, upload, deploy
+(job deploy, needs: cycle). ledger.yml every 30 min: poll, match, mark paid,
+commit. watchdog.yml every 6 hours: heartbeat, assess, heal, issue. state/ is
+committed because Actions have no disk. Public repo because private bills Actions
+minutes and private Pages needs Pro. The daily commit is the 60-day inactivity
+heartbeat; scheduled runs do not count as activity.
+Accepted: cron fires late or drops, no disk, public pipeline.
+
+=== STATUS — one box per commit ===
+[x] Repo public, Pages enabled, secrets set, SOL settlement code live
+[x] site.py prints exact lamport integers beside the approximate SOL figure
+[x] README buying step says exact lamport integer
+[x] Address funded, self-payment sent, ledger matched it
+[x] Order paid with sig and license, rendered live on the page
+[x] Model slug replaced with a live-200 slug, all bodies backfilled in utf-8
+[x] build.py sanitises credentials, utf-8, retry ladder, strips duplicate H1
+[x] research.py do-not-repeat list, category rotation, ladder, JSON validation
+[x] site.py fetches sol_per_usd live, binance fallback, writes config
+[x] Lamport offset i + 1 in BOTH files, proven and observed eleven times
+[x] watchdog.yml heal/heartbeat, deploy isolated, heal path proven three times
+[x] watchdog reads ?status=completed, issue path proven, issue #1 closed
+[x] checkout@v5 and setup-python@v6 across all three workflows (4dfb73d)
+[x] upload-pages-artifact@v5 and deploy-pages@v5, annotations zero (4d0bcad)
+[x] state/buy.json scaffolded, 21 empty slots (44e829b)
+[x] research.py price band 2-4 USD (61c7bae)
+[x] PAGE_KEY_SALT created in Actions; Windows-user-protected recovery copy outside repo
+[ ] Owner saves PAGE_KEY_SALT in password manager
+[x] site.py: buy button, preview, HMAC-derived keys, encrypted copies
+[x] daily.yml passes PAGE_KEY_SALT to site.py
+[x] Local proof: served file starts U2FsdGVkX1 and decrypts
+[x] One green run; live page shows buy buttons and a key on the paid receipt
+[ ] Owner pastes Ko-fi item URLs into state/buy.json
+[ ] Seed some traffic: one post per day, manual
+
+=== KNOWN DEFECTS — highest value first ===
+1. No traffic. Twenty-one products, one buyer, and that buyer is the owner.
+2. Payment rail was decorative. Being fixed; nothing is live until the run in
+   the box above is green.
+3. Every existing product is $9 with frozen lamports. New ones get $2-4; old
+   cards show a price/SOL mismatch. Cosmetic.
+4. The "license" is sha256(sig)[:24]: deterministic, public, recomputable. A
+   receipt, not a licence.
+5. ~google/gemini-flash-latest costs 7.5e-06 per output token.
+6. Store-cron OpenRouter key has a lifetime limit; raise to $10 under a dollar.
+7. Watchdog re-dispatches at most once per 6 hours, one open issue max.
+8. Early catalogue is off-niche. Kept deliberately.
+
+=== RUNBOOK ===
+1. Set-Location "$env:LOCALAPPDATA\ai-auto-store"; Get-Location; git fetch origin
+   git status -sb; git pull --rebase origin master
+2. gh run list --limit 10 and gh workflow list: all three active, last runs green,
+   no open `watchdog` issue.
+3. If an issue is open: read its log, fix the cause, close it, confirm with
+   gh issue view N --json state.
+4. Add-Content a LOG line, commit, fetch, rebase, push.
+5. Work the next unchecked box only.
+
+=== VERIFY — raw output per line ===
+gh secret list
+gh run list --limit 5
+git log --format="%an %s" -5
+gh run view <latest-daily-id>            (no ANNOTATIONS block)
+(Invoke-WebRequest https://bountyhuntercrypto.github.io/ai-auto-store/ -UseBasicParsing).Content | Select-String -Pattern 'class="buy"','lamports','licenses'
+(Invoke-WebRequest https://bountyhuntercrypto.github.io/ai-auto-store/products/psqlrc-power-user-cli-config.md -UseBasicParsing).Content.Substring(0,10)
+git show origin/master:state/budget.json
+git show origin/master:state/config.json
+git show origin/master:state/orders.json
+gh workflow list
+Pass: three secrets, all runs green, agent commits present, page has buy buttons
+and a license row with a real signature plus a 32-char key, served product starts
+U2FsdGVkX1, cents well under 500, one order per product with distinct lamports
+and exactly one paid, all three workflows active, zero annotations. Report pass or
+fail per line with raw output, then stop.
+
+=== DO NOT ===
+- No DB, no framework, no build step.
+- No pull_request_target.
+- No cap_cents change without saying so.
+- No model change off the pinned slug unless it dies, and prove the new one 200.
+- No "reasoning" key in the request body.
+- No bypassing scripts/budget.py.
+- No secret or key inside a tracked file.
+- No state/keys.json. Keys are derived.
+- No force-push.
+- No push without a preceding pull --rebase.
+- No verifying against HEAD when origin/master has moved.
+- No raising model_max_output_tokens above 64000.
+- No claiming a service is unreachable without a command that proves it.
+- No regenerating existing products by hand; use scripts/backfill.py.
+- No rewriting the lamports of an existing order.
+- No -replace edit without a Select-String proof.
+- No watchdog query on the newest run; always ?status=completed.
+- No declaring an action unupgradeable without checking its tags page.
+- Do not encrypt products/; only site/products/. The repo stays plaintext.
+- Do not reprice the existing 21 by hand.
+- Do not rotate PAGE_KEY_SALT.
+- Do not re-prove a banked mechanic; work the next box.
+
+=== LOG (UTC, newest last) ===
+2026-12-01 scaffold, repo public, Pages enabled, secrets set
+2026-12-01 self-payment matched, order paid, license written
+2026-12-01 gemini-2.5-flash retired, slug replaced after probing
+2026-12-01 all bodies written in utf-8; Stripe keys tripped push protection twice
+2026-12-01 build.py ladder and sanitiser landed, postgres product served 3193 bytes
+2026-12-01 6f7f406 fixed three stalled fixes; run 46752019554 green, live rate
+2026-12-01 lamport offset i+1 landed 16e7741, green, order 123066015 observed
+2026-12-01 watchdog and deploy isolation landed; cancel-heal path proven
+2026-12-01 watchdog issue path fixed to read ?status=completed; issue #1 filed
+2026-12-01 issue #1 closed after proof; heal+notify verified end to end
+2026-12-01 4dfb73d checkout@v5 x3, setup-python@v6 x2; Pages v4 warnings remained
+2026-12-01 4d0bcad upload-pages-artifact@v5, deploy-pages@v5; run 46766113690
+  green, annotations cycle=[] deploy=[], Node 20 fully cleared
+2026-12-01 44e829b buy.json scaffold; 61c7bae price band 2-4
+2026-12-01 keys.json design rejected: git add -A would publish unpaid keys;
+  switched to HMAC(PAGE_KEY_SALT, slug) derivation, ledger untouched
+2026-12-01 Daily 46777221602 deployed 22 previews and encrypted downloads. Receipt 0 has its derived key. New checklist USD 3. Ko-fi URL entry and password-manager backup remain with owner. Site now reads the stored SOL rate.

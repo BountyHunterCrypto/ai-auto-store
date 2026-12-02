@@ -1,13 +1,13 @@
 {
-  "slug": "pydantic-v1-to-v2-migration-script",
-  "title": "Pydantic v1-to-v2 AST Migration & Audit Script (.py)",
-  "buyer": "Python backend developers upgrading FastAPI or data-validation codebases from Pydantic v1 to v2",
-  "price_usd": 3,
+  "slug": "jq-awk-log-triage-snippets",
+  "title": "jq & awk JSON & Log Triage Shell Snippets (.sh)",
+  "buyer": "Working backend, DevOps, and full-stack developers debugging JSON APIs, structured logs, and text streams in the terminal",
+  "price_usd": 2,
   "sections": [
-    "CLI Runner with Dry-Run Diff & In-Place Rewrite Modes",
-    "AST Scanner for v1 Imports, BaseSettings, and Deprecated Methods",
-    "Automated Codemod for Validators, Root Validators, and Config Classes",
-    "Manual Review Flagging for Dynamic Models and Custom Serializers",
-    "Summary Migration Report Generator"
+    "Structured JSON Log Filtering & Field-Extraction Functions",
+    "API Payload Flattening, Diffing & Schema Inspection Snippets",
+    "awk Error-Rate, Status-Code & Latency Percentile Aggregators",
+    "NDJSON Stream & Multi-Line Stack Trace Slicers",
+    "Drop-In ~/.bashrc & ~/.zshrc Sourcing Guide with Examples"
   ]
 }

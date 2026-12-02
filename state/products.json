@@ -118,5 +118,10 @@
     "slug": "pydantic-v1-to-v2-migration-script",
     "title": "Pydantic v1-to-v2 AST Migration & Audit Script (.py)",
     "price_usd": 3
+  },
+  {
+    "slug": "jq-awk-log-triage-snippets",
+    "title": "jq & awk JSON & Log Triage Shell Snippets (.sh)",
+    "price_usd": 2
   }
 ]

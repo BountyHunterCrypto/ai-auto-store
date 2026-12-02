@@ -22,5 +22,6 @@
   "minimal-cli-dotfiles-bundle": "",
   "cicd-release-safety-checklist": "",
   "nodejs-cjs-to-esm-migration-script": "",
-  "pydantic-v1-to-v2-migration-script": ""
+  "pydantic-v1-to-v2-migration-script": "",
+  "jq-awk-log-triage-snippets": ""
 }

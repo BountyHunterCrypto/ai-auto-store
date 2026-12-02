@@ -1640,7 +1640,7 @@ Accepted: cron fires late or drops, no disk, public pipeline.
 1. No traffic. One buyer, and that buyer is the owner.
 2. buy.json values are empty. Card checkout does not exist until the owner
    creates Ko-fi items. Owner action, cannot be automated.
-3. Editing buy.json is a full-file overwrite. Always fetch first.
+3. buy.json is a full-file overwrite; always fetch before editing it
 4. Older products are $9 with frozen lamports. New ones get $2-4.
 5. The "license" is sha256(sig)[:24]: deterministic, public, recomputable.
 6. Store-cron OpenRouter key has a lifetime limit; raise to $10 under a dollar.
@@ -1738,3 +1738,4 @@ fail per line with raw output, then stop.
 2026-12-01 68da268 build.py seeds buy entries, README rewritten, key count 23
 2026-12-01 local buy.json reverted to 21 keys against an unpulled origin; restore
   needed
+2026-12-01 68da268 reconciled buy.json and documented both payment rails. A stale local edit regressed the map to 21 keys; restoring the committed file recovered all 23 keys for 23 products.

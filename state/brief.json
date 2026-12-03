@@ -1,13 +1,14 @@
 {
-  "slug": "ai-legacy-refactor-prompt-kit",
-  "title": "AI Legacy Codebase Mapping & Refactoring Prompt Kit (.md)",
-  "buyer": "Working developers inheriting unfamiliar codebases or safely refactoring brittle legacy modules",
-  "price_usd": 3,
+  "slug": "frontend-ts-pr-review-checklist",
+  "title": "Frontend & TypeScript PR Review Checklist (.md)",
+  "buyer": "Frontend and full-stack developers reviewing React, TypeScript, and web UI pull requests",
+  "price_usd": 2,
   "sections": [
-    "Codebase Architecture & Entry-Point Mapping Prompts",
-    "Hidden State, Side-Effect & Dependency Audit Prompts",
-    "Characterization Test Generation Before Editing",
-    "Seam Extraction & Incremental Refactoring Plans",
-    "Behavior-Preserving Diff & Regression Check Prompts"
+    "TypeScript Safety & API Contract Boundaries",
+    "React State, Effects & Rendering Performance",
+    "Accessibility (a11y) & Keyboard Navigation",
+    "Browser Security, XSS & Storage Hygiene",
+    "CSS Layout, Responsiveness & Asset Bloat",
+    "Error Boundaries, Loading States & Tests"
   ]
 }

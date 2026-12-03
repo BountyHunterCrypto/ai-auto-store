@@ -128,5 +128,10 @@
     "slug": "ai-legacy-refactor-prompt-kit",
     "title": "AI Legacy Codebase Mapping & Refactoring Prompt Kit (.md)",
     "price_usd": 3
+  },
+  {
+    "slug": "frontend-ts-pr-review-checklist",
+    "title": "Frontend & TypeScript PR Review Checklist (.md)",
+    "price_usd": 2
   }
 ]

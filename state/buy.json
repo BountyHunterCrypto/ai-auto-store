@@ -24,5 +24,6 @@
   "nodejs-cjs-to-esm-migration-script": "",
   "pydantic-v1-to-v2-migration-script": "",
   "jq-awk-log-triage-snippets": "",
-  "ai-legacy-refactor-prompt-kit": ""
+  "ai-legacy-refactor-prompt-kit": "",
+  "frontend-ts-pr-review-checklist": ""
 }

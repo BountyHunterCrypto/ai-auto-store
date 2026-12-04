@@ -1,14 +1,13 @@
 {
-  "slug": "frontend-ts-pr-review-checklist",
-  "title": "Frontend & TypeScript PR Review Checklist (.md)",
-  "buyer": "Frontend and full-stack developers reviewing React, TypeScript, and web UI pull requests",
-  "price_usd": 2,
+  "slug": "vim-readline-editor-dotfiles-bundle",
+  "title": "Zero-Plugin Vim, Readline & Search Dotfiles Bundle (Single-File .sh)",
+  "buyer": "Working software engineers and SREs who edit configs, navigate shell history, and search codebases across local workstations, SSH servers, and containers without plugin managers",
+  "price_usd": 3,
   "sections": [
-    "TypeScript Safety & API Contract Boundaries",
-    "React State, Effects & Rendering Performance",
-    "Accessibility (a11y) & Keyboard Navigation",
-    "Browser Security, XSS & Storage Hygiene",
-    "CSS Layout, Responsiveness & Asset Bloat",
-    "Error Boundaries, Loading States & Tests"
+    "Idempotent CLI Installer (--dry-run, --backup, --uninstall)",
+    "Zero-Plugin .vimrc (Smart Search, Buffers, Splits & Persistent Undo)",
+    "Power-User .inputrc (Prefix History Search, Completion & Keybindings)",
+    "Cross-Project .editorconfig & .ripgreprc (Encoding, Indentation & Smart Ignore)",
+    "Verification & Rollback Smoke Checks"
   ]
 }

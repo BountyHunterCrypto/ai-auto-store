@@ -133,5 +133,10 @@
     "slug": "frontend-ts-pr-review-checklist",
     "title": "Frontend & TypeScript PR Review Checklist (.md)",
     "price_usd": 2
+  },
+  {
+    "slug": "vim-readline-editor-dotfiles-bundle",
+    "title": "Zero-Plugin Vim, Readline & Search Dotfiles Bundle (Single-File .sh)",
+    "price_usd": 3
   }
 ]

@@ -25,5 +25,6 @@
   "pydantic-v1-to-v2-migration-script": "",
   "jq-awk-log-triage-snippets": "",
   "ai-legacy-refactor-prompt-kit": "",
-  "frontend-ts-pr-review-checklist": ""
+  "frontend-ts-pr-review-checklist": "",
+  "vim-readline-editor-dotfiles-bundle": ""
 }

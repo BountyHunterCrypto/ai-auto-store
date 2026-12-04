@@ -187,5 +187,12 @@
     "status": "open",
     "sig": "",
     "license": ""
+  },
+  {
+    "slug": "vim-readline-editor-dotfiles-bundle",
+    "lamports": 44445028,
+    "status": "open",
+    "sig": "",
+    "license": ""
   }
 ]

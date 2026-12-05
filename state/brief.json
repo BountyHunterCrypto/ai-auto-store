@@ -1,13 +1,13 @@
 {
-  "slug": "vim-readline-editor-dotfiles-bundle",
-  "title": "Zero-Plugin Vim, Readline & Search Dotfiles Bundle (Single-File .sh)",
-  "buyer": "Working software engineers and SREs who edit configs, navigate shell history, and search codebases across local workstations, SSH servers, and containers without plugin managers",
+  "slug": "git-ergonomics-dotfiles-bundle",
+  "title": "Git Ergonomics & Safe Defaults Dotfiles Bundle (Single-File .sh)",
+  "buyer": "Working software developers who want battle-tested Git client defaults, conflict-resolution settings, and global ignores across machines without manual setup",
   "price_usd": 3,
   "sections": [
-    "Idempotent CLI Installer (--dry-run, --backup, --uninstall)",
-    "Zero-Plugin .vimrc (Smart Search, Buffers, Splits & Persistent Undo)",
-    "Power-User .inputrc (Prefix History Search, Completion & Keybindings)",
-    "Cross-Project .editorconfig & .ripgreprc (Encoding, Indentation & Smart Ignore)",
-    "Verification & Rollback Smoke Checks"
+    "Safe Single-File Installer with Automatic Backups and --dry-run Mode",
+    "Opinionated ~/.gitconfig (zdiff3, rerere, histogram diff, autoSetupRemote, safe aliases)",
+    "Curated ~/.gitignore_global for macOS, Linux, IDEs, and Secret/Env Files",
+    "Universal ~/.gitattributes for Line Endings, Binary Files, and Language-Aware Diffs",
+    "Structured ~/.gitmessage Commit Template and Verification Script"
   ]
 }

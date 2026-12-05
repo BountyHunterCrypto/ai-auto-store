@@ -26,5 +26,6 @@
   "jq-awk-log-triage-snippets": "",
   "ai-legacy-refactor-prompt-kit": "",
   "frontend-ts-pr-review-checklist": "",
-  "vim-readline-editor-dotfiles-bundle": ""
+  "vim-readline-editor-dotfiles-bundle": "",
+  "git-ergonomics-dotfiles-bundle": ""
 }

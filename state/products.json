@@ -138,5 +138,10 @@
     "slug": "vim-readline-editor-dotfiles-bundle",
     "title": "Zero-Plugin Vim, Readline & Search Dotfiles Bundle (Single-File .sh)",
     "price_usd": 3
+  },
+  {
+    "slug": "git-ergonomics-dotfiles-bundle",
+    "title": "Git Ergonomics & Safe Defaults Dotfiles Bundle (Single-File .sh)",
+    "price_usd": 3
   }
 ]

@@ -194,5 +194,12 @@
     "status": "open",
     "sig": "",
     "license": ""
+  },
+  {
+    "slug": "git-ergonomics-dotfiles-bundle",
+    "lamports": 52011029,
+    "status": "open",
+    "sig": "",
+    "license": ""
   }
 ]

@@ -143,5 +143,10 @@
     "slug": "git-ergonomics-dotfiles-bundle",
     "title": "Git Ergonomics & Safe Defaults Dotfiles Bundle (Single-File .sh)",
     "price_usd": 3
+  },
+  {
+    "slug": "k8s-pod-triage-shell-snippets",
+    "title": "Kubernetes Pod & Cluster Triage Shell Snippets (.sh)",
+    "price_usd": 3
   }
 ]

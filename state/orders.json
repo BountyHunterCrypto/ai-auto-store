@@ -201,5 +201,12 @@
     "status": "open",
     "sig": "",
     "license": ""
+  },
+  {
+    "slug": "k8s-pod-triage-shell-snippets",
+    "lamports": 51204030,
+    "status": "open",
+    "sig": "",
+    "license": ""
   }
 ]

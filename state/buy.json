@@ -27,5 +27,6 @@
   "ai-legacy-refactor-prompt-kit": "",
   "frontend-ts-pr-review-checklist": "",
   "vim-readline-editor-dotfiles-bundle": "",
-  "git-ergonomics-dotfiles-bundle": ""
+  "git-ergonomics-dotfiles-bundle": "",
+  "k8s-pod-triage-shell-snippets": ""
 }

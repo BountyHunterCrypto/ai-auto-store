@@ -148,5 +148,10 @@
     "slug": "k8s-pod-triage-shell-snippets",
     "title": "Kubernetes Pod & Cluster Triage Shell Snippets (.sh)",
     "price_usd": 3
+  },
+  {
+    "slug": "ai-test-generation-prompt-kit",
+    "title": "AI Test Suite & Edge-Case Discovery Prompt Kit (.md)",
+    "price_usd": 2
   }
 ]

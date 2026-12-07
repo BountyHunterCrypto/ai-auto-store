@@ -208,5 +208,12 @@
     "status": "open",
     "sig": "",
     "license": ""
+  },
+  {
+    "slug": "ai-test-generation-prompt-kit",
+    "lamports": 32420031,
+    "status": "open",
+    "sig": "",
+    "license": ""
   }
 ]

@@ -1,13 +1,14 @@
 {
-  "slug": "k8s-pod-triage-shell-snippets",
-  "title": "Kubernetes Pod & Cluster Triage Shell Snippets (.sh)",
-  "buyer": "Working backend, platform, and DevOps engineers debugging Kubernetes workloads",
-  "price_usd": 3,
+  "slug": "ai-test-generation-prompt-kit",
+  "title": "AI Test Suite & Edge-Case Discovery Prompt Kit (.md)",
+  "buyer": "Working software developers using AI coding assistants to write unit, integration, and regression tests faster",
+  "price_usd": 2,
   "sections": [
-    "CrashLoopBackOff & OOMKilled Diagnostics",
-    "Pod Networking, DNS & Service Endpoint Checks",
-    "Node Pressure, Scheduling & Pending Pod Triage",
-    "Recent Warning Events & Rollout Diff Helpers",
-    "Ephemeral Debug Container & Resource Usage Snippets"
+    "Behavior & Boundary Matrix Extraction Prompt",
+    "Unit Test Generation Without Implementation Coupling",
+    "Integration & Contract Test Scaffolding Prompt",
+    "Flaky Test & Race-Condition Audit Prompt",
+    "Regression Test From Bug Report or Stack Trace",
+    "Test Double, Mock & Fixture Minimalism Rules"
   ]
 }

@@ -153,5 +153,10 @@
     "slug": "ai-test-generation-prompt-kit",
     "title": "AI Test Suite & Edge-Case Discovery Prompt Kit (.md)",
     "price_usd": 2
+  },
+  {
+    "slug": "unittest-to-pytest-migration-script",
+    "title": "Python unittest-to-pytest AST Migration & Audit Script (.py)",
+    "price_usd": 3
   }
 ]

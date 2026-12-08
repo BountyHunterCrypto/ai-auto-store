@@ -1,14 +1,13 @@
 {
-  "slug": "ai-test-generation-prompt-kit",
-  "title": "AI Test Suite & Edge-Case Discovery Prompt Kit (.md)",
-  "buyer": "Working software developers using AI coding assistants to write unit, integration, and regression tests faster",
-  "price_usd": 2,
+  "slug": "unittest-to-pytest-migration-script",
+  "title": "Python unittest-to-pytest AST Migration & Audit Script (.py)",
+  "buyer": "Working Python developer modernizing legacy unittest suites to idiomatic pytest",
+  "price_usd": 3,
   "sections": [
-    "Behavior & Boundary Matrix Extraction Prompt",
-    "Unit Test Generation Without Implementation Coupling",
-    "Integration & Contract Test Scaffolding Prompt",
-    "Flaky Test & Race-Condition Audit Prompt",
-    "Regression Test From Bug Report or Stack Trace",
-    "Test Double, Mock & Fixture Minimalism Rules"
+    "CLI Runner with Dry-Run, Unified Diff, and In-Place Modes",
+    "AST Transformer for Common unittest Assertions (assertEqual, assertIn, assertIsNone, assertRaises)",
+    "TestCase Class & setUp/tearDown Fixture Audit Warnings",
+    "Edge-Case & Dynamic Patching Flagging Report",
+    "Self-Contained Zero-Dependency Python 3.10+ Script Header & Usage Guide"
   ]
 }

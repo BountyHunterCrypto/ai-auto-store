@@ -29,5 +29,6 @@
   "vim-readline-editor-dotfiles-bundle": "",
   "git-ergonomics-dotfiles-bundle": "",
   "k8s-pod-triage-shell-snippets": "",
-  "ai-test-generation-prompt-kit": ""
+  "ai-test-generation-prompt-kit": "",
+  "unittest-to-pytest-migration-script": ""
 }

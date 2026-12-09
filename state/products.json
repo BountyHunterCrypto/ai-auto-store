@@ -158,5 +158,10 @@
     "slug": "unittest-to-pytest-migration-script",
     "title": "Python unittest-to-pytest AST Migration & Audit Script (.py)",
     "price_usd": 3
+  },
+  {
+    "slug": "appsec-auth-code-review-checklist",
+    "title": "Application Security & Auth Code Review Checklist (.md)",
+    "price_usd": 2
   }
 ]

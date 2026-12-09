@@ -222,5 +222,12 @@
     "status": "open",
     "sig": "",
     "license": ""
+  },
+  {
+    "slug": "appsec-auth-code-review-checklist",
+    "lamports": 33156033,
+    "status": "open",
+    "sig": "",
+    "license": ""
   }
 ]

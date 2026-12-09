@@ -30,5 +30,6 @@
   "git-ergonomics-dotfiles-bundle": "",
   "k8s-pod-triage-shell-snippets": "",
   "ai-test-generation-prompt-kit": "",
-  "unittest-to-pytest-migration-script": ""
+  "unittest-to-pytest-migration-script": "",
+  "appsec-auth-code-review-checklist": ""
 }

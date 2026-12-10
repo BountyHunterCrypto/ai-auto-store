@@ -229,5 +229,12 @@
     "status": "open",
     "sig": "",
     "license": ""
+  },
+  {
+    "slug": "power-user-lazygit-cli-config",
+    "lamports": 33020034,
+    "status": "open",
+    "sig": "",
+    "license": ""
   }
 ]

@@ -31,5 +31,6 @@
   "k8s-pod-triage-shell-snippets": "",
   "ai-test-generation-prompt-kit": "",
   "unittest-to-pytest-migration-script": "",
-  "appsec-auth-code-review-checklist": ""
+  "appsec-auth-code-review-checklist": "",
+  "power-user-lazygit-cli-config": ""
 }

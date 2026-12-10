@@ -163,5 +163,10 @@
     "slug": "appsec-auth-code-review-checklist",
     "title": "Application Security & Auth Code Review Checklist (.md)",
     "price_usd": 2
+  },
+  {
+    "slug": "power-user-lazygit-cli-config",
+    "title": "Power-User Lazygit CLI Config (config.yml)",
+    "price_usd": 2
   }
 ]

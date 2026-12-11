@@ -168,5 +168,10 @@
     "slug": "power-user-lazygit-cli-config",
     "title": "Power-User Lazygit CLI Config (config.yml)",
     "price_usd": 2
+  },
+  {
+    "slug": "python-dev-ergonomics-dotfiles-bundle",
+    "title": "Python REPL, Debugger & Pip Guardrails Dotfiles Bundle (Single-File .sh)",
+    "price_usd": 2
   }
 ]

@@ -1,14 +1,13 @@
 {
-  "slug": "power-user-lazygit-cli-config",
-  "title": "Power-User Lazygit CLI Config (config.yml)",
-  "buyer": "Working software developers who use Git daily in the terminal and want faster staging, diffing, rebasing, and worktree workflows",
+  "slug": "python-dev-ergonomics-dotfiles-bundle",
+  "title": "Python REPL, Debugger & Pip Guardrails Dotfiles Bundle (Single-File .sh)",
+  "buyer": "Working Python developers who debug in the terminal and manage local virtual environments",
   "price_usd": 2,
   "sections": [
-    "UI, Layout & Nerd-Font Diff Ergonomics",
-    "Delta Pager & Syntax-Highlighted Diff Integration",
-    "Custom Commands for Fixup Commits, Interactive Rebase & Squash",
-    "Git Worktree Creation, Switching & Cleanup Shortcuts",
-    "Branch, Stash & Remote PR Checkout Workflows",
-    "Safe Confirmations, Refresh Intervals & Clipboard Integration"
+    "Idempotent .sh Installer with Timestamped Backups & Uninstall Flags",
+    "Interactive Python Startup (~/.pythonrc.py) with History & Inspection Helpers",
+    "Power-User PDB Config (~/.pdbrc) with Pretty-Print & Stack Inspection Aliases",
+    "Pip Safety Config (~/.config/pip/pip.conf) to Prevent Accidental Global Installs",
+    "Shell Profile Exports (PYTHONSTARTUP) & Verification Smoke Check"
   ]
 }

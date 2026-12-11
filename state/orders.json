@@ -236,5 +236,12 @@
     "status": "open",
     "sig": "",
     "license": ""
+  },
+  {
+    "slug": "python-dev-ergonomics-dotfiles-bundle",
+    "lamports": 35292035,
+    "status": "open",
+    "sig": "",
+    "license": ""
   }
 ]

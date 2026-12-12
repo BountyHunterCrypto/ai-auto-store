@@ -173,5 +173,10 @@
     "slug": "python-dev-ergonomics-dotfiles-bundle",
     "title": "Python REPL, Debugger & Pip Guardrails Dotfiles Bundle (Single-File .sh)",
     "price_usd": 2
+  },
+  {
+    "slug": "linux-host-resource-triage-snippets",
+    "title": "Linux Process, Port & Disk Triage Shell Snippets (.sh)",
+    "price_usd": 3
   }
 ]

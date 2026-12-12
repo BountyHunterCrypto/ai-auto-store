@@ -1,13 +1,13 @@
 {
-  "slug": "python-dev-ergonomics-dotfiles-bundle",
-  "title": "Python REPL, Debugger & Pip Guardrails Dotfiles Bundle (Single-File .sh)",
-  "buyer": "Working Python developers who debug in the terminal and manage local virtual environments",
-  "price_usd": 2,
+  "slug": "linux-host-resource-triage-snippets",
+  "title": "Linux Process, Port & Disk Triage Shell Snippets (.sh)",
+  "buyer": "Backend, full-stack, and DevOps developers debugging misbehaving Linux hosts, dev VMs, and containers",
+  "price_usd": 3,
   "sections": [
-    "Idempotent .sh Installer with Timestamped Backups & Uninstall Flags",
-    "Interactive Python Startup (~/.pythonrc.py) with History & Inspection Helpers",
-    "Power-User PDB Config (~/.pdbrc) with Pretty-Print & Stack Inspection Aliases",
-    "Pip Safety Config (~/.config/pip/pip.conf) to Prevent Accidental Global Installs",
-    "Shell Profile Exports (PYTHONSTARTUP) & Verification Smoke Check"
+    "Port, Socket & Connection Triage (ss, lsof, netstat)",
+    "CPU, Memory & OOM Killer Diagnostics (ps, vmstat, dmesg)",
+    "Disk Space, Inode & Deleted-Open-File Recovery (df, du, lsof +L1)",
+    "Disk I/O & Systemd Service Failure Inspection (iostat, iotop, journalctl)",
+    "Copy-Paste Sourceable Shell Helper Functions (triage_port, triage_oom, triage_unlinked)"
   ]
 }

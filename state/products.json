@@ -178,5 +178,10 @@
     "slug": "linux-host-resource-triage-snippets",
     "title": "Linux Process, Port & Disk Triage Shell Snippets (.sh)",
     "price_usd": 3
+  },
+  {
+    "slug": "power-user-wezterm-terminal-config",
+    "title": "Power-User WezTerm Terminal Config (.wezterm.lua)",
+    "price_usd": 2
   }
 ]

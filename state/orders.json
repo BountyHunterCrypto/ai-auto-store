@@ -250,5 +250,12 @@
     "status": "open",
     "sig": "",
     "license": ""
+  },
+  {
+    "slug": "power-user-wezterm-terminal-config",
+    "lamports": 34334037,
+    "status": "open",
+    "sig": "",
+    "license": ""
   }
 ]

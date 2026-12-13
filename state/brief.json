@@ -1,13 +1,13 @@
 {
-  "slug": "linux-host-resource-triage-snippets",
-  "title": "Linux Process, Port & Disk Triage Shell Snippets (.sh)",
-  "buyer": "Backend, full-stack, and DevOps developers debugging misbehaving Linux hosts, dev VMs, and containers",
-  "price_usd": 3,
+  "slug": "power-user-wezterm-terminal-config",
+  "title": "Power-User WezTerm Terminal Config (.wezterm.lua)",
+  "buyer": "Working developer using WezTerm who wants keyboard-driven splits, workspaces, and log/ID quick-select without writing Lua from scratch",
+  "price_usd": 2,
   "sections": [
-    "Port, Socket & Connection Triage (ss, lsof, netstat)",
-    "CPU, Memory & OOM Killer Diagnostics (ps, vmstat, dmesg)",
-    "Disk Space, Inode & Deleted-Open-File Recovery (df, du, lsof +L1)",
-    "Disk I/O & Systemd Service Failure Inspection (iostat, iotop, journalctl)",
-    "Copy-Paste Sourceable Shell Helper Functions (triage_port, triage_oom, triage_unlinked)"
+    "Core Display, Font Fallbacks & Cross-Platform Defaults",
+    "Leader Key, Vim-Style Pane Splits & Resize Key Tables",
+    "Workspace Switcher, Tab Management & Custom Status Bar",
+    "Quick-Select Regex Patterns & Vim Copy Mode",
+    "Scrollback, Search Ergonomics & Safe Keybinding Overrides"
   ]
 }

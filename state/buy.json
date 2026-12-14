@@ -35,5 +35,6 @@
   "power-user-lazygit-cli-config": "",
   "python-dev-ergonomics-dotfiles-bundle": "",
   "linux-host-resource-triage-snippets": "",
-  "power-user-wezterm-terminal-config": ""
+  "power-user-wezterm-terminal-config": "",
+  "jest-to-vitest-migration-script": ""
 }

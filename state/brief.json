@@ -1,13 +1,12 @@
 {
-  "slug": "power-user-wezterm-terminal-config",
-  "title": "Power-User WezTerm Terminal Config (.wezterm.lua)",
-  "buyer": "Working developer using WezTerm who wants keyboard-driven splits, workspaces, and log/ID quick-select without writing Lua from scratch",
-  "price_usd": 2,
+  "slug": "jest-to-vitest-migration-script",
+  "title": "Jest-to-Vitest Test Migration & Audit Script (.mjs)",
+  "buyer": "Working JavaScript/TypeScript developers migrating test suites from Jest to Vitest",
+  "price_usd": 3,
   "sections": [
-    "Core Display, Font Fallbacks & Cross-Platform Defaults",
-    "Leader Key, Vim-Style Pane Splits & Resize Key Tables",
-    "Workspace Switcher, Tab Management & Custom Status Bar",
-    "Quick-Select Regex Patterns & Vim Copy Mode",
-    "Scrollback, Search Ergonomics & Safe Keybinding Overrides"
+    "Zero-dependency Node.js CLI with --dry-run, --write, and target glob flags",
+    "Automated codemod transforms for jest.fn, jest.spyOn, jest.mock, timers, and global imports",
+    "Manual-review audit flags for hoisted module factories, automocking, and custom matchers",
+    "Per-file diff preview and Markdown migration summary report"
   ]
 }

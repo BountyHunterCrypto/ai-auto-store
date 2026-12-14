@@ -257,5 +257,12 @@
     "status": "open",
     "sig": "",
     "license": ""
+  },
+  {
+    "slug": "jest-to-vitest-migration-script",
+    "lamports": 52164038,
+    "status": "open",
+    "sig": "",
+    "license": ""
   }
 ]

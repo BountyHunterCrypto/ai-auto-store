@@ -264,5 +264,12 @@
     "status": "open",
     "sig": "",
     "license": ""
+  },
+  {
+    "slug": "ai-rfc-design-doc-prompt-kit",
+    "lamports": 54465039,
+    "status": "open",
+    "sig": "",
+    "license": ""
   }
 ]

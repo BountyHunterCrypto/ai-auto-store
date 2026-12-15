@@ -36,5 +36,6 @@
   "python-dev-ergonomics-dotfiles-bundle": "",
   "linux-host-resource-triage-snippets": "",
   "power-user-wezterm-terminal-config": "",
-  "jest-to-vitest-migration-script": ""
+  "jest-to-vitest-migration-script": "",
+  "ai-rfc-design-doc-prompt-kit": ""
 }

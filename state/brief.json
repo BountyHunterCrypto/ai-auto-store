@@ -1,12 +1,15 @@
 {
-  "slug": "jest-to-vitest-migration-script",
-  "title": "Jest-to-Vitest Test Migration & Audit Script (.mjs)",
-  "buyer": "Working JavaScript/TypeScript developers migrating test suites from Jest to Vitest",
+  "slug": "ai-rfc-design-doc-prompt-kit",
+  "title": "AI Technical Spec, RFC & Design Doc Prompt Kit (.md)",
+  "buyer": "Working software engineers drafting system specs, RFCs, ADRs, and pre-implementation plans with AI assistants",
   "price_usd": 3,
   "sections": [
-    "Zero-dependency Node.js CLI with --dry-run, --write, and target glob flags",
-    "Automated codemod transforms for jest.fn, jest.spyOn, jest.mock, timers, and global imports",
-    "Manual-review audit flags for hoisted module factories, automocking, and custom matchers",
-    "Per-file diff preview and Markdown migration summary report"
+    "Problem Framing & Non-Goals Extraction Prompt",
+    "System Boundaries, Data Flow & Contract Spec Prompt",
+    "Trade-Off Matrix & Architecture Decision Record (ADR) Prompt",
+    "Failure Modes, Edge Cases & Rollback Plan Stress-Test Prompt",
+    "Adversarial Staff-Engineer Design Review Prompt",
+    "Agent-Ready Implementation Plan & Milestone Breakdown Prompt",
+    "Copy-Paste RFC & ADR Output Skeletons"
   ]
 }

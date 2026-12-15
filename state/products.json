@@ -188,5 +188,10 @@
     "slug": "jest-to-vitest-migration-script",
     "title": "Jest-to-Vitest Test Migration & Audit Script (.mjs)",
     "price_usd": 3
+  },
+  {
+    "slug": "ai-rfc-design-doc-prompt-kit",
+    "title": "AI Technical Spec, RFC & Design Doc Prompt Kit (.md)",
+    "price_usd": 3
   }
 ]

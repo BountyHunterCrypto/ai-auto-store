@@ -193,5 +193,10 @@
     "slug": "ai-rfc-design-doc-prompt-kit",
     "title": "AI Technical Spec, RFC & Design Doc Prompt Kit (.md)",
     "price_usd": 3
+  },
+  {
+    "slug": "sqlalchemy-1x-to-2x-migration-script",
+    "title": "SQLAlchemy 1.4-to-2.0 AST Migration & Audit Script (.py)",
+    "price_usd": 3
   }
 ]

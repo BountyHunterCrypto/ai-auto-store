@@ -271,5 +271,12 @@
     "status": "open",
     "sig": "",
     "license": ""
+  },
+  {
+    "slug": "sqlalchemy-1x-to-2x-migration-script",
+    "lamports": 54546040,
+    "status": "open",
+    "sig": "",
+    "license": ""
   }
 ]

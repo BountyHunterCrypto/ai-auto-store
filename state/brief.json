@@ -1,15 +1,13 @@
 {
-  "slug": "ai-rfc-design-doc-prompt-kit",
-  "title": "AI Technical Spec, RFC & Design Doc Prompt Kit (.md)",
-  "buyer": "Working software engineers drafting system specs, RFCs, ADRs, and pre-implementation plans with AI assistants",
+  "slug": "sqlalchemy-1x-to-2x-migration-script",
+  "title": "SQLAlchemy 1.4-to-2.0 AST Migration & Audit Script (.py)",
+  "buyer": "Python backend developer upgrading legacy SQLAlchemy 1.x codebases to 2.0 style",
   "price_usd": 3,
   "sections": [
-    "Problem Framing & Non-Goals Extraction Prompt",
-    "System Boundaries, Data Flow & Contract Spec Prompt",
-    "Trade-Off Matrix & Architecture Decision Record (ADR) Prompt",
-    "Failure Modes, Edge Cases & Rollback Plan Stress-Test Prompt",
-    "Adversarial Staff-Engineer Design Review Prompt",
-    "Agent-Ready Implementation Plan & Milestone Breakdown Prompt",
-    "Copy-Paste RFC & ADR Output Skeletons"
+    "CLI Runner with Dry-Run Audit & Safe In-Place Codemod Modes",
+    "AST Scanner for Legacy session.query(), Query.get(), and Execute Without text()",
+    "DeclarativeBase, Mapped[] & mapped_column() Type-Hint Upgrade Suggestions",
+    "Deprecated Kwarg & Import Detector (autocommit, bind, declarative_base)",
+    "Actionable Line-by-Line Migration Report & Exit-Code CI Gate"
   ]
 }

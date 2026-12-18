@@ -285,5 +285,12 @@
     "status": "open",
     "sig": "",
     "license": ""
+  },
+  {
+    "slug": "nodejs-npm-ergonomics-dotfiles-bundle",
+    "lamports": 53889042,
+    "status": "open",
+    "sig": "",
+    "license": ""
   }
 ]

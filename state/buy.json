@@ -39,5 +39,6 @@
   "jest-to-vitest-migration-script": "",
   "ai-rfc-design-doc-prompt-kit": "",
   "sqlalchemy-1x-to-2x-migration-script": "",
-  "dockerfile-container-review-checklist": ""
+  "dockerfile-container-review-checklist": "",
+  "nodejs-npm-ergonomics-dotfiles-bundle": ""
 }

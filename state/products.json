@@ -203,5 +203,10 @@
     "slug": "dockerfile-container-review-checklist",
     "title": "Dockerfile & Container Hardening Review Checklist (.md)",
     "price_usd": 2
+  },
+  {
+    "slug": "nodejs-npm-ergonomics-dotfiles-bundle",
+    "title": "Node.js, npm & pnpm Ergonomics Dotfiles Bundle (Single-File .sh)",
+    "price_usd": 3
   }
 ]

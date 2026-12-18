@@ -1,14 +1,14 @@
 {
-  "slug": "dockerfile-container-review-checklist",
-  "title": "Dockerfile & Container Hardening Review Checklist (.md)",
-  "buyer": "Backend, platform, and full-stack developers shipping containerized services to production",
-  "price_usd": 2,
+  "slug": "nodejs-npm-ergonomics-dotfiles-bundle",
+  "title": "Node.js, npm & pnpm Ergonomics Dotfiles Bundle (Single-File .sh)",
+  "buyer": "Working JavaScript and TypeScript developers managing local Node.js toolchains, lockfiles, and multiple project versions",
+  "price_usd": 3,
   "sections": [
-    "Base Image Pinning & Supply Chain Hygiene",
-    "Multi-Stage Builds & Layer Caching Optimization",
-    "Non-Root Execution & Least-Privilege Runtime",
-    "Build Secrets, .dockerignore & Credential Leak Prevention",
-    "PID 1 Signal Handling, Healthchecks & Graceful Shutdown",
-    "Image Size Audit & Pre-Merge Verification Commands"
+    "Idempotent Single-File Installer with Backup & Dry-Run Mode",
+    "Hardened ~/.npmrc Defaults & Lifecycle Script Safety Toggles",
+    "Zero-Plugin .nvmrc / .node-version Auto-Switching Shell Hook",
+    "Local node_modules/.bin & package.json Script Runner Helpers",
+    "Safe Clean-Reinstall & Cache/Lockfile Triage Functions",
+    "NODE_OPTIONS Source-Map, Memory & Diagnostic Defaults"
   ]
 }

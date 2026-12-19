@@ -208,5 +208,10 @@
     "slug": "nodejs-npm-ergonomics-dotfiles-bundle",
     "title": "Node.js, npm & pnpm Ergonomics Dotfiles Bundle (Single-File .sh)",
     "price_usd": 3
+  },
+  {
+    "slug": "terraform-iac-review-checklist",
+    "title": "Terraform & IaC Pull Request Review Checklist (.md)",
+    "price_usd": 2
   }
 ]

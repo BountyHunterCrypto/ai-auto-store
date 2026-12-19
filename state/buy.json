@@ -40,5 +40,6 @@
   "ai-rfc-design-doc-prompt-kit": "",
   "sqlalchemy-1x-to-2x-migration-script": "",
   "dockerfile-container-review-checklist": "",
-  "nodejs-npm-ergonomics-dotfiles-bundle": ""
+  "nodejs-npm-ergonomics-dotfiles-bundle": "",
+  "terraform-iac-review-checklist": ""
 }

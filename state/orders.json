@@ -292,5 +292,12 @@
     "status": "open",
     "sig": "",
     "license": ""
+  },
+  {
+    "slug": "terraform-iac-review-checklist",
+    "lamports": 33244043,
+    "status": "open",
+    "sig": "",
+    "license": ""
   }
 ]

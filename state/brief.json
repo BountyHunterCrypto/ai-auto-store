@@ -1,14 +1,15 @@
 {
-  "slug": "nodejs-npm-ergonomics-dotfiles-bundle",
-  "title": "Node.js, npm & pnpm Ergonomics Dotfiles Bundle (Single-File .sh)",
-  "buyer": "Working JavaScript and TypeScript developers managing local Node.js toolchains, lockfiles, and multiple project versions",
-  "price_usd": 3,
+  "slug": "terraform-iac-review-checklist",
+  "title": "Terraform & IaC Pull Request Review Checklist (.md)",
+  "buyer": "Working backend, DevOps, and platform engineers who review Terraform or OpenTofu pull requests and want to catch destructive plans, state drift, and security misconfigurations before apply.",
+  "price_usd": 2,
   "sections": [
-    "Idempotent Single-File Installer with Backup & Dry-Run Mode",
-    "Hardened ~/.npmrc Defaults & Lifecycle Script Safety Toggles",
-    "Zero-Plugin .nvmrc / .node-version Auto-Switching Shell Hook",
-    "Local node_modules/.bin & package.json Script Runner Helpers",
-    "Safe Clean-Reinstall & Cache/Lockfile Triage Functions",
-    "NODE_OPTIONS Source-Map, Memory & Diagnostic Defaults"
+    "Plan Output & Destructive Change Triage",
+    "State Management, Backends & Lifecycle Rules",
+    "IAM, Permissions & Secret Exposure",
+    "Networking, Security Groups & Public Access",
+    "Modules, Provider Pinning & Version Drift",
+    "Tagging, Cost Impact & Environment Parity",
+    "Quick Pre-Approve Sign-Off Block"
   ]
 }

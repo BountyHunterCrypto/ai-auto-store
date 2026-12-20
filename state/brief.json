@@ -1,15 +1,14 @@
 {
-  "slug": "terraform-iac-review-checklist",
-  "title": "Terraform & IaC Pull Request Review Checklist (.md)",
-  "buyer": "Working backend, DevOps, and platform engineers who review Terraform or OpenTofu pull requests and want to catch destructive plans, state drift, and security misconfigurations before apply.",
+  "slug": "power-user-starship-prompt-config",
+  "title": "Power-User Starship Prompt Config (~/.config/starship.toml)",
+  "buyer": "Working software engineers and DevOps developers using Zsh, Bash, Fish, or PowerShell who want a fast, low-noise, production-safe Starship prompt without spending hours tuning modules and timeouts",
   "price_usd": 2,
   "sections": [
-    "Plan Output & Destructive Change Triage",
-    "State Management, Backends & Lifecycle Rules",
-    "IAM, Permissions & Secret Exposure",
-    "Networking, Security Groups & Public Access",
-    "Modules, Provider Pinning & Version Drift",
-    "Tagging, Cost Impact & Environment Parity",
-    "Quick Pre-Approve Sign-Off Block"
+    "Core Layout, Performance Budgets & Scan Timeouts",
+    "High-Signal Directory, Git Branch & Dirty Status Modules",
+    "Production Safety Indicators for AWS, GCP, Azure & Kubernetes Contexts",
+    "Language & Runtime Version Detection (Node, Python, Go, Rust, Terraform, Docker)",
+    "Command Duration, Exit Code, Pipestatus & Right-Prompt Diagnostics",
+    "Plain-ASCII Safe Fallback Profile & Drop-In Setup Notes"
   ]
 }

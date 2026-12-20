@@ -213,5 +213,10 @@
     "slug": "terraform-iac-review-checklist",
     "title": "Terraform & IaC Pull Request Review Checklist (.md)",
     "price_usd": 2
+  },
+  {
+    "slug": "power-user-starship-prompt-config",
+    "title": "Power-User Starship Prompt Config (~/.config/starship.toml)",
+    "price_usd": 2
   }
 ]

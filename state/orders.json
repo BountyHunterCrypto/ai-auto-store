@@ -299,5 +299,12 @@
     "status": "open",
     "sig": "",
     "license": ""
+  },
+  {
+    "slug": "power-user-starship-prompt-config",
+    "lamports": 33416044,
+    "status": "open",
+    "sig": "",
+    "license": ""
   }
 ]

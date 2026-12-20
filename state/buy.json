@@ -41,5 +41,6 @@
   "sqlalchemy-1x-to-2x-migration-script": "",
   "dockerfile-container-review-checklist": "",
   "nodejs-npm-ergonomics-dotfiles-bundle": "",
-  "terraform-iac-review-checklist": ""
+  "terraform-iac-review-checklist": "",
+  "power-user-starship-prompt-config": ""
 }

@@ -42,5 +42,6 @@
   "dockerfile-container-review-checklist": "",
   "nodejs-npm-ergonomics-dotfiles-bundle": "",
   "terraform-iac-review-checklist": "",
-  "power-user-starship-prompt-config": ""
+  "power-user-starship-prompt-config": "",
+  "aws-cli-triage-shell-snippets": ""
 }

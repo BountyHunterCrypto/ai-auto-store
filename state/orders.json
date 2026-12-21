@@ -306,5 +306,12 @@
     "status": "open",
     "sig": "",
     "license": ""
+  },
+  {
+    "slug": "aws-cli-triage-shell-snippets",
+    "lamports": 34722045,
+    "status": "open",
+    "sig": "",
+    "license": ""
   }
 ]

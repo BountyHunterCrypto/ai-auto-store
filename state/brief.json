@@ -1,14 +1,16 @@
 {
-  "slug": "power-user-starship-prompt-config",
-  "title": "Power-User Starship Prompt Config (~/.config/starship.toml)",
-  "buyer": "Working software engineers and DevOps developers using Zsh, Bash, Fish, or PowerShell who want a fast, low-noise, production-safe Starship prompt without spending hours tuning modules and timeouts",
+  "slug": "aws-cli-triage-shell-snippets",
+  "title": "AWS CLI, IAM & CloudWatch Triage Shell Snippets (.sh)",
+  "buyer": "Working backend, platform, and DevOps developers who debug AWS permissions, logs, and workloads from the terminal",
   "price_usd": 2,
   "sections": [
-    "Core Layout, Performance Budgets & Scan Timeouts",
-    "High-Signal Directory, Git Branch & Dirty Status Modules",
-    "Production Safety Indicators for AWS, GCP, Azure & Kubernetes Contexts",
-    "Language & Runtime Version Detection (Node, Python, Go, Rust, Terraform, Docker)",
-    "Command Duration, Exit Code, Pipestatus & Right-Prompt Diagnostics",
-    "Plain-ASCII Safe Fallback Profile & Drop-In Setup Notes"
+    "Safe Bootstrap, Profile & Region Context Helpers",
+    "STS Identity, Assume-Role & IAM Permission Triage",
+    "CloudWatch Logs Live Tail, Error Filtering & Insights Queries",
+    "ECS Task, Service & Deployment Crash-Loop Diagnostics",
+    "Lambda Cold-Start, Error & Throttling Inspection",
+    "S3 Bucket Policy, Access & Prefix Debugging",
+    "EC2, SSM Session & Security Group Quick Checks",
+    "Read-Only Safety Guardrails & Quick Reference Help"
   ]
 }

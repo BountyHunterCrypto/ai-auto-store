@@ -313,5 +313,12 @@
     "status": "open",
     "sig": "",
     "license": ""
+  },
+  {
+    "slug": "ai-sql-optimization-prompt-kit",
+    "lamports": 35032046,
+    "status": "open",
+    "sig": "",
+    "license": ""
   }
 ]

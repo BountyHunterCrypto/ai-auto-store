@@ -223,5 +223,10 @@
     "slug": "aws-cli-triage-shell-snippets",
     "title": "AWS CLI, IAM & CloudWatch Triage Shell Snippets (.sh)",
     "price_usd": 2
+  },
+  {
+    "slug": "ai-sql-optimization-prompt-kit",
+    "title": "AI SQL Query Optimization & Indexing Prompt Kit (.md)",
+    "price_usd": 2
   }
 ]

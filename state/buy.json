@@ -43,5 +43,6 @@
   "nodejs-npm-ergonomics-dotfiles-bundle": "",
   "terraform-iac-review-checklist": "",
   "power-user-starship-prompt-config": "",
-  "aws-cli-triage-shell-snippets": ""
+  "aws-cli-triage-shell-snippets": "",
+  "ai-sql-optimization-prompt-kit": ""
 }

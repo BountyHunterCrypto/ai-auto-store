@@ -1,16 +1,15 @@
 {
-  "slug": "aws-cli-triage-shell-snippets",
-  "title": "AWS CLI, IAM & CloudWatch Triage Shell Snippets (.sh)",
-  "buyer": "Working backend, platform, and DevOps developers who debug AWS permissions, logs, and workloads from the terminal",
+  "slug": "ai-sql-optimization-prompt-kit",
+  "title": "AI SQL Query Optimization & Indexing Prompt Kit (.md)",
+  "buyer": "Working backend, full-stack, and database-adjacent developers who tune slow SQL queries and inspect execution plans using AI coding assistants.",
   "price_usd": 2,
   "sections": [
-    "Safe Bootstrap, Profile & Region Context Helpers",
-    "STS Identity, Assume-Role & IAM Permission Triage",
-    "CloudWatch Logs Live Tail, Error Filtering & Insights Queries",
-    "ECS Task, Service & Deployment Crash-Loop Diagnostics",
-    "Lambda Cold-Start, Error & Throttling Inspection",
-    "S3 Bucket Policy, Access & Prefix Debugging",
-    "EC2, SSM Session & Security Group Quick Checks",
-    "Read-Only Safety Guardrails & Quick Reference Help"
+    "Context Block & Redacted Schema Template",
+    "EXPLAIN ANALYZE Bottleneck Diagnosis Prompt",
+    "Query Rewrite & Anti-Pattern Elimination Prompt",
+    "Composite, Partial & Covering Index Design Prompt",
+    "N+1 & ORM-Generated Query Audit Prompt",
+    "Safe Production Rollout & Benchmark Verification Prompt",
+    "Hallucination & Bad-Index Guardrail Rules"
   ]
 }

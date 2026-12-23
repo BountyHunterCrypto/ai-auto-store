@@ -44,5 +44,6 @@
   "terraform-iac-review-checklist": "",
   "power-user-starship-prompt-config": "",
   "aws-cli-triage-shell-snippets": "",
-  "ai-sql-optimization-prompt-kit": ""
+  "ai-sql-optimization-prompt-kit": "",
+  "express-4-to-5-migration-script": ""
 }

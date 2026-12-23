@@ -1,15 +1,14 @@
 {
-  "slug": "ai-sql-optimization-prompt-kit",
-  "title": "AI SQL Query Optimization & Indexing Prompt Kit (.md)",
-  "buyer": "Working backend, full-stack, and database-adjacent developers who tune slow SQL queries and inspect execution plans using AI coding assistants.",
-  "price_usd": 2,
+  "slug": "express-4-to-5-migration-script",
+  "title": "Express 4-to-5 Migration Scanner & Codemod Script (.mjs)",
+  "buyer": "Backend JavaScript/TypeScript developers upgrading existing Express 4 APIs and services to Express 5",
+  "price_usd": 3,
   "sections": [
-    "Context Block & Redacted Schema Template",
-    "EXPLAIN ANALYZE Bottleneck Diagnosis Prompt",
-    "Query Rewrite & Anti-Pattern Elimination Prompt",
-    "Composite, Partial & Covering Index Design Prompt",
-    "N+1 & ORM-Generated Query Audit Prompt",
-    "Safe Production Rollout & Benchmark Verification Prompt",
-    "Hallucination & Bad-Index Guardrail Rules"
+    "CLI Usage, Flags & Safe Dry-Run Workflow",
+    "Removed & Changed Methods Scanner (app.del, res.sendfile, req.param, res.redirect('back'))",
+    "Response Signature Codemods (res.json/jsonp/send Status Args & sendStatus)",
+    "path-to-regexp v8 Route Pattern Auditor (Wildcards, Optionals & Inline Regexes)",
+    "Request & Middleware Change Checks (req.query Mutation, req.host, req.body, urlencoded)",
+    "JSON/Markdown Audit Report Output & Upgrade Verification Checklist"
   ]
 }

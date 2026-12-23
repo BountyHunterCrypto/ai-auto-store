@@ -228,5 +228,10 @@
     "slug": "ai-sql-optimization-prompt-kit",
     "title": "AI SQL Query Optimization & Indexing Prompt Kit (.md)",
     "price_usd": 2
+  },
+  {
+    "slug": "express-4-to-5-migration-script",
+    "title": "Express 4-to-5 Migration Scanner & Codemod Script (.mjs)",
+    "price_usd": 3
   }
 ]

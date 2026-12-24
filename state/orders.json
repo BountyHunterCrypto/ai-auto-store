@@ -327,5 +327,12 @@
     "status": "open",
     "sig": "",
     "license": ""
+  },
+  {
+    "slug": "docker-dev-ergonomics-dotfiles-bundle",
+    "lamports": 49635048,
+    "status": "open",
+    "sig": "",
+    "license": ""
   }
 ]

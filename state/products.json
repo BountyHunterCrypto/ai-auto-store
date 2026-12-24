@@ -233,5 +233,10 @@
     "slug": "express-4-to-5-migration-script",
     "title": "Express 4-to-5 Migration Scanner & Codemod Script (.mjs)",
     "price_usd": 3
+  },
+  {
+    "slug": "docker-dev-ergonomics-dotfiles-bundle",
+    "title": "Docker & Compose Ergonomics Dotfiles Bundle (Single-File .sh)",
+    "price_usd": 3
   }
 ]

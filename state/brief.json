@@ -1,14 +1,14 @@
 {
-  "slug": "express-4-to-5-migration-script",
-  "title": "Express 4-to-5 Migration Scanner & Codemod Script (.mjs)",
-  "buyer": "Backend JavaScript/TypeScript developers upgrading existing Express 4 APIs and services to Express 5",
+  "slug": "docker-dev-ergonomics-dotfiles-bundle",
+  "title": "Docker & Compose Ergonomics Dotfiles Bundle (Single-File .sh)",
+  "buyer": "Working backend, full-stack, and DevOps developers using Docker and Docker Compose daily",
   "price_usd": 3,
   "sections": [
-    "CLI Usage, Flags & Safe Dry-Run Workflow",
-    "Removed & Changed Methods Scanner (app.del, res.sendfile, req.param, res.redirect('back'))",
-    "Response Signature Codemods (res.json/jsonp/send Status Args & sendStatus)",
-    "path-to-regexp v8 Route Pattern Auditor (Wildcards, Optionals & Inline Regexes)",
-    "Request & Middleware Change Checks (req.query Mutation, req.host, req.body, urlencoded)",
-    "JSON/Markdown Audit Report Output & Upgrade Verification Checklist"
+    "Idempotent Single-File Installer (--dry-run, Backup & --uninstall)",
+    "Custom ~/.docker/config.json Formats & Detach Keys (ctrl-q,q)",
+    "BuildKit, Compose & CLI Environment Defaults",
+    "Destructive-Command Guardrails (Safe Prune, rm & Volume Wrappers)",
+    "Readable Container, Image, Network & Log Helper Functions",
+    "Starter .dockerignore Template Generator & Shell Sourcing Block"
   ]
 }

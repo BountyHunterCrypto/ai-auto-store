@@ -46,5 +46,6 @@
   "aws-cli-triage-shell-snippets": "",
   "ai-sql-optimization-prompt-kit": "",
   "express-4-to-5-migration-script": "",
-  "docker-dev-ergonomics-dotfiles-bundle": ""
+  "docker-dev-ergonomics-dotfiles-bundle": "",
+  "observability-readiness-checklist": ""
 }

@@ -238,5 +238,10 @@
     "slug": "docker-dev-ergonomics-dotfiles-bundle",
     "title": "Docker & Compose Ergonomics Dotfiles Bundle (Single-File .sh)",
     "price_usd": 3
+  },
+  {
+    "slug": "observability-readiness-checklist",
+    "title": "Observability, Logging & Alerting Review Checklist (.md)",
+    "price_usd": 2
   }
 ]

@@ -334,5 +334,12 @@
     "status": "open",
     "sig": "",
     "license": ""
+  },
+  {
+    "slug": "observability-readiness-checklist",
+    "lamports": 32562049,
+    "status": "open",
+    "sig": "",
+    "license": ""
   }
 ]

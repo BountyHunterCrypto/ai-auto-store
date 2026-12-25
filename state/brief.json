@@ -1,14 +1,17 @@
 {
-  "slug": "docker-dev-ergonomics-dotfiles-bundle",
-  "title": "Docker & Compose Ergonomics Dotfiles Bundle (Single-File .sh)",
-  "buyer": "Working backend, full-stack, and DevOps developers using Docker and Docker Compose daily",
-  "price_usd": 3,
+  "slug": "observability-readiness-checklist",
+  "title": "Observability, Logging & Alerting Review Checklist (.md)",
+  "buyer": "Working backend, platform, and full-stack developers reviewing services and pull requests before shipping to production",
+  "price_usd": 2,
   "sections": [
-    "Idempotent Single-File Installer (--dry-run, Backup & --uninstall)",
-    "Custom ~/.docker/config.json Formats & Detach Keys (ctrl-q,q)",
-    "BuildKit, Compose & CLI Environment Defaults",
-    "Destructive-Command Guardrails (Safe Prune, rm & Volume Wrappers)",
-    "Readable Container, Image, Network & Log Helper Functions",
-    "Starter .dockerignore Template Generator & Shell Sourcing Block"
+    "Structured Logging & Correlation IDs",
+    "PII Scrubbing, Log Levels & Noise Control",
+    "Metrics Design & Cardinality Guardrails",
+    "Distributed Tracing & Context Propagation",
+    "Health, Readiness & Graceful Shutdown Signals",
+    "Actionable Alerting & Runbook Links",
+    "Golden Signals Dashboards & SLO Alignment",
+    "Ingestion Cost, Sampling & Retention Limits",
+    "Pre-Merge Quick Pass & Sign-Off"
   ]
 }

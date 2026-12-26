@@ -1,17 +1,14 @@
 {
-  "slug": "observability-readiness-checklist",
-  "title": "Observability, Logging & Alerting Review Checklist (.md)",
-  "buyer": "Working backend, platform, and full-stack developers reviewing services and pull requests before shipping to production",
+  "slug": "power-user-gh-cli-config",
+  "title": "Power-User GitHub CLI Config (~/.config/gh/config.yml)",
+  "buyer": "Working software developer using GitHub and the gh CLI daily",
   "price_usd": 2,
   "sections": [
-    "Structured Logging & Correlation IDs",
-    "PII Scrubbing, Log Levels & Noise Control",
-    "Metrics Design & Cardinality Guardrails",
-    "Distributed Tracing & Context Propagation",
-    "Health, Readiness & Graceful Shutdown Signals",
-    "Actionable Alerting & Runbook Links",
-    "Golden Signals Dashboards & SLO Alignment",
-    "Ingestion Cost, Sampling & Retention Limits",
-    "Pre-Merge Quick Pass & Sign-Off"
+    "Install Header & Core Defaults (git_protocol, editor, pager, prompt, browser, http_unix_socket)",
+    "Pull Request Workflow Aliases (drafts, checkout, status, review queues, diff stat, merge checks)",
+    "GitHub Actions & Failing CI Triage Aliases (recent runs, failed logs, reruns, workflow dispatch with built-in --jq)",
+    "Issue, Triage & Notification Aliases (assigned queue, quick bug/task creation, label filters, inbox summary)",
+    "Repository, Release & Gist Inspection Aliases (clone shortcuts, latest releases, contributor/tag snapshots, repo overview)",
+    "Optional Shell-Assisted Aliases & Safe Customization Notes (commented fzf recipes, enterprise host tips, alias testing)"
   ]
 }

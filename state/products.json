@@ -243,5 +243,10 @@
     "slug": "observability-readiness-checklist",
     "title": "Observability, Logging & Alerting Review Checklist (.md)",
     "price_usd": 2
+  },
+  {
+    "slug": "power-user-gh-cli-config",
+    "title": "Power-User GitHub CLI Config (~/.config/gh/config.yml)",
+    "price_usd": 2
   }
 ]

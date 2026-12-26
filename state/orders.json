@@ -341,5 +341,12 @@
     "status": "open",
     "sig": "",
     "license": ""
+  },
+  {
+    "slug": "power-user-gh-cli-config",
+    "lamports": 33350050,
+    "status": "open",
+    "sig": "",
+    "license": ""
   }
 ]

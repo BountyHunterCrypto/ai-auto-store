@@ -1,14 +1,16 @@
 {
-  "slug": "power-user-gh-cli-config",
-  "title": "Power-User GitHub CLI Config (~/.config/gh/config.yml)",
-  "buyer": "Working software developer using GitHub and the gh CLI daily",
+  "slug": "redis-valkey-triage-shell-snippets",
+  "title": "Redis & Valkey Live Triage Shell Snippets (.sh)",
+  "buyer": "Backend, SRE, and DevOps engineers troubleshooting Redis or Valkey latency, memory spikes, eviction storms, and client bottlenecks",
   "price_usd": 2,
   "sections": [
-    "Install Header & Core Defaults (git_protocol, editor, pager, prompt, browser, http_unix_socket)",
-    "Pull Request Workflow Aliases (drafts, checkout, status, review queues, diff stat, merge checks)",
-    "GitHub Actions & Failing CI Triage Aliases (recent runs, failed logs, reruns, workflow dispatch with built-in --jq)",
-    "Issue, Triage & Notification Aliases (assigned queue, quick bug/task creation, label filters, inbox summary)",
-    "Repository, Release & Gist Inspection Aliases (clone shortcuts, latest releases, contributor/tag snapshots, repo overview)",
-    "Optional Shell-Assisted Aliases & Safe Customization Notes (commented fzf recipes, enterprise host tips, alias testing)"
+    "Safe Wrapper Setup & Connection Guards (TLS, Auth Env Vars, Command Timeouts)",
+    "Instance Health & Memory Breakdown (INFO Summary, Fragmentation, Eviction Rate)",
+    "Slowlog, Latency & Commandstats Triage (SLOWLOG, Latency History, Top Offenders)",
+    "Non-Blocking Keyspace & Big-Key Audit (Throttled SCAN, MEMORY USAGE, Prefix Sampling)",
+    "Client Connections, Buffers & Blocked Queue Inspection (CLIENT LIST Rollups)",
+    "TTL Hygiene & Missing Expiration Spot-Checks",
+    "Replication, Persistence & Cluster Slot Health Checks",
+    "One-Command Incident Snapshot & Built-In Usage Help"
   ]
 }

@@ -48,5 +48,6 @@
   "express-4-to-5-migration-script": "",
   "docker-dev-ergonomics-dotfiles-bundle": "",
   "observability-readiness-checklist": "",
-  "power-user-gh-cli-config": ""
+  "power-user-gh-cli-config": "",
+  "redis-valkey-triage-shell-snippets": ""
 }

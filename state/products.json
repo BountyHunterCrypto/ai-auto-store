@@ -248,5 +248,10 @@
     "slug": "power-user-gh-cli-config",
     "title": "Power-User GitHub CLI Config (~/.config/gh/config.yml)",
     "price_usd": 2
+  },
+  {
+    "slug": "redis-valkey-triage-shell-snippets",
+    "title": "Redis & Valkey Live Triage Shell Snippets (.sh)",
+    "price_usd": 2
   }
 ]

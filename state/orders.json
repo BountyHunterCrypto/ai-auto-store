@@ -355,5 +355,12 @@
     "status": "open",
     "sig": "",
     "license": ""
+  },
+  {
+    "slug": "ai-performance-profiling-prompt-kit",
+    "lamports": 51150052,
+    "status": "open",
+    "sig": "",
+    "license": ""
   }
 ]

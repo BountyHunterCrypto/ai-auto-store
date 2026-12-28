@@ -1,16 +1,17 @@
 {
-  "slug": "redis-valkey-triage-shell-snippets",
-  "title": "Redis & Valkey Live Triage Shell Snippets (.sh)",
-  "buyer": "Backend, SRE, and DevOps engineers troubleshooting Redis or Valkey latency, memory spikes, eviction storms, and client bottlenecks",
-  "price_usd": 2,
+  "slug": "ai-performance-profiling-prompt-kit",
+  "title": "AI Performance Profiling & Bottleneck Triage Prompt Kit (.md)",
+  "buyer": "Working backend, frontend, and full-stack developers diagnosing slow endpoints, CPU spikes, memory leaks, GC pauses, or bloated bundles with AI coding assistants",
+  "price_usd": 3,
   "sections": [
-    "Safe Wrapper Setup & Connection Guards (TLS, Auth Env Vars, Command Timeouts)",
-    "Instance Health & Memory Breakdown (INFO Summary, Fragmentation, Eviction Rate)",
-    "Slowlog, Latency & Commandstats Triage (SLOWLOG, Latency History, Top Offenders)",
-    "Non-Blocking Keyspace & Big-Key Audit (Throttled SCAN, MEMORY USAGE, Prefix Sampling)",
-    "Client Connections, Buffers & Blocked Queue Inspection (CLIENT LIST Rollups)",
-    "TTL Hygiene & Missing Expiration Spot-Checks",
-    "Replication, Persistence & Cluster Slot Health Checks",
-    "One-Command Incident Snapshot & Built-In Usage Help"
+    "Evidence-Packing Template (Traces, Metrics, Profiles & Baselines)",
+    "p95/p99 Latency Regression & Slow-Endpoint Triage Prompts",
+    "CPU Profile, Flamegraph & Hot-Path Analysis Prompts",
+    "Memory Leak, Heap Snapshot & GC Pause Investigation Prompts",
+    "Event-Loop Blocking, Thread Pool & Lock Contention Prompts",
+    "Frontend Rendering, Re-Render Storm & Bundle Bloat Prompts",
+    "Load-Test Output (k6, wrk, ab) Bottleneck Synthesis Prompts",
+    "Microbenchmark Design & Before/After Verification Prompts",
+    "Optimization Trade-Off, Risk & Rollout Review Prompts"
   ]
 }

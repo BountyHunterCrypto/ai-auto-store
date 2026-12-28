@@ -253,5 +253,10 @@
     "slug": "redis-valkey-triage-shell-snippets",
     "title": "Redis & Valkey Live Triage Shell Snippets (.sh)",
     "price_usd": 2
+  },
+  {
+    "slug": "ai-performance-profiling-prompt-kit",
+    "title": "AI Performance Profiling & Bottleneck Triage Prompt Kit (.md)",
+    "price_usd": 3
   }
 ]

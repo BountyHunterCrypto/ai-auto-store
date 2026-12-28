@@ -49,5 +49,6 @@
   "docker-dev-ergonomics-dotfiles-bundle": "",
   "observability-readiness-checklist": "",
   "power-user-gh-cli-config": "",
-  "redis-valkey-triage-shell-snippets": ""
+  "redis-valkey-triage-shell-snippets": "",
+  "ai-performance-profiling-prompt-kit": ""
 }

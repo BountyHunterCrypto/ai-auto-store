@@ -1,17 +1,15 @@
 {
-  "slug": "ai-performance-profiling-prompt-kit",
-  "title": "AI Performance Profiling & Bottleneck Triage Prompt Kit (.md)",
-  "buyer": "Working backend, frontend, and full-stack developers diagnosing slow endpoints, CPU spikes, memory leaks, GC pauses, or bloated bundles with AI coding assistants",
+  "slug": "requests-to-httpx-migration-script",
+  "title": "Python requests-to-httpx AST Migration & Audit Script (.py)",
+  "buyer": "Working Python backend, API, and tooling developers migrating codebases from requests to httpx who want automated safe rewrites and a risk audit of subtle behavioral changes before shipping.",
   "price_usd": 3,
   "sections": [
-    "Evidence-Packing Template (Traces, Metrics, Profiles & Baselines)",
-    "p95/p99 Latency Regression & Slow-Endpoint Triage Prompts",
-    "CPU Profile, Flamegraph & Hot-Path Analysis Prompts",
-    "Memory Leak, Heap Snapshot & GC Pause Investigation Prompts",
-    "Event-Loop Blocking, Thread Pool & Lock Contention Prompts",
-    "Frontend Rendering, Re-Render Storm & Bundle Bloat Prompts",
-    "Load-Test Output (k6, wrk, ab) Bottleneck Synthesis Prompts",
-    "Microbenchmark Design & Before/After Verification Prompts",
-    "Optimization Trade-Off, Risk & Rollout Review Prompts"
+    "CLI Interface & Safety Modes (--dry-run, --apply, --backup, --format text|json|markdown, CI Exit Codes)",
+    "AST Import & Exception Mapping Scanner (requests.exceptions to httpx, HTTPBasicAuth, status codes, Session to Client)",
+    "Safe Automated Codemod Transforms (allow_redirects to follow_redirects, Session/Client renames, exception class rewrites)",
+    "Behavioral Difference Audit Rules (5s default timeout trap, stream=True context manager, .ok to .is_success, .reason to .reason_phrase, raw data= vs content=)",
+    "Transport, Proxy & Hook Migration Checks (HTTPAdapter/Retry, session.mount, proxies to proxy/mounts, response event_hooks, custom AuthBase)",
+    "AsyncClient Readiness Report (blocking top-level calls, reusable Session patterns, module-level migration checklist)",
+    "Zero-Dependency Implementation & Verification Guide (Python 3.9+ stdlib AST, test-driven rollout steps, post-migration grep/pytest checks)"
   ]
 }

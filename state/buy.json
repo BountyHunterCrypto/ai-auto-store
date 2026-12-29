@@ -50,5 +50,6 @@
   "observability-readiness-checklist": "",
   "power-user-gh-cli-config": "",
   "redis-valkey-triage-shell-snippets": "",
-  "ai-performance-profiling-prompt-kit": ""
+  "ai-performance-profiling-prompt-kit": "",
+  "requests-to-httpx-migration-script": ""
 }

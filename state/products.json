@@ -258,5 +258,10 @@
     "slug": "ai-performance-profiling-prompt-kit",
     "title": "AI Performance Profiling & Bottleneck Triage Prompt Kit (.md)",
     "price_usd": 3
+  },
+  {
+    "slug": "requests-to-httpx-migration-script",
+    "title": "Python requests-to-httpx AST Migration & Audit Script (.py)",
+    "price_usd": 3
   }
 ]

@@ -1,15 +1,14 @@
 {
-  "slug": "requests-to-httpx-migration-script",
-  "title": "Python requests-to-httpx AST Migration & Audit Script (.py)",
-  "buyer": "Working Python backend, API, and tooling developers migrating codebases from requests to httpx who want automated safe rewrites and a risk audit of subtle behavioral changes before shipping.",
-  "price_usd": 3,
+  "slug": "go-dev-ergonomics-dotfiles-bundle",
+  "title": "Go, Modules & Linter Ergonomics Dotfiles Bundle (Single-File .sh)",
+  "buyer": "Working Go developers who want clean toolchain defaults, fast test/race workflows, and a strict linter baseline installed via one reproducible script.",
+  "price_usd": 2,
   "sections": [
-    "CLI Interface & Safety Modes (--dry-run, --apply, --backup, --format text|json|markdown, CI Exit Codes)",
-    "AST Import & Exception Mapping Scanner (requests.exceptions to httpx, HTTPBasicAuth, status codes, Session to Client)",
-    "Safe Automated Codemod Transforms (allow_redirects to follow_redirects, Session/Client renames, exception class rewrites)",
-    "Behavioral Difference Audit Rules (5s default timeout trap, stream=True context manager, .ok to .is_success, .reason to .reason_phrase, raw data= vs content=)",
-    "Transport, Proxy & Hook Migration Checks (HTTPAdapter/Retry, session.mount, proxies to proxy/mounts, response event_hooks, custom AuthBase)",
-    "AsyncClient Readiness Report (blocking top-level calls, reusable Session patterns, module-level migration checklist)",
-    "Zero-Dependency Implementation & Verification Guide (Python 3.9+ stdlib AST, test-driven rollout steps, post-migration grep/pytest checks)"
+    "Idempotent Installer, Dry-Run Mode & Timestamped Backups",
+    "Go Environment & Module Safety Defaults (~/.config/go/env)",
+    "Opinionated golangci-lint Starter Config (~/.golangci.yml)",
+    "Shell Aliases for Testing, Race Detection & Module Hygiene",
+    "Quick Coverage, Benchmark & pprof Triage Helpers",
+    "Built-In Verification Check & Clean Uninstall Flag"
   ]
 }

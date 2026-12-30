@@ -369,5 +369,12 @@
     "status": "open",
     "sig": "",
     "license": ""
+  },
+  {
+    "slug": "go-dev-ergonomics-dotfiles-bundle",
+    "lamports": 32938054,
+    "status": "open",
+    "sig": "",
+    "license": ""
   }
 ]

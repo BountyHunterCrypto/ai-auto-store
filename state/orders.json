@@ -376,5 +376,12 @@
     "status": "open",
     "sig": "",
     "license": ""
+  },
+  {
+    "slug": "sqlite-triage-shell-snippets",
+    "lamports": 32046055,
+    "status": "open",
+    "sig": "",
+    "license": ""
   }
 ]

@@ -1,14 +1,15 @@
 {
-  "slug": "go-dev-ergonomics-dotfiles-bundle",
-  "title": "Go, Modules & Linter Ergonomics Dotfiles Bundle (Single-File .sh)",
-  "buyer": "Working Go developers who want clean toolchain defaults, fast test/race workflows, and a strict linter baseline installed via one reproducible script.",
+  "slug": "sqlite-triage-shell-snippets",
+  "title": "SQLite Inspection, WAL & Query Triage Shell Snippets (.sh)",
+  "buyer": "Working backend, full-stack, and CLI developers inspecting and troubleshooting local or production SQLite databases",
   "price_usd": 2,
   "sections": [
-    "Idempotent Installer, Dry-Run Mode & Timestamped Backups",
-    "Go Environment & Module Safety Defaults (~/.config/go/env)",
-    "Opinionated golangci-lint Starter Config (~/.golangci.yml)",
-    "Shell Aliases for Testing, Race Detection & Module Hygiene",
-    "Quick Coverage, Benchmark & pprof Triage Helpers",
-    "Built-In Verification Check & Clean Uninstall Flag"
+    "Read-Only Safety Wrapper & Defaults",
+    "Database Health, Integrity & Page Bloat Checks",
+    "WAL, SHM & Lock Diagnostics",
+    "Schema Diffing, Index Audit & Unindexed Foreign Keys",
+    "Query Plan & Full-Scan Triage",
+    "Safe Online Snapshots, Vacuum Estimation & Exports",
+    "Quick-Reference Help Index & Usage Examples"
   ]
 }

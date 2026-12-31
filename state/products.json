@@ -268,5 +268,10 @@
     "slug": "go-dev-ergonomics-dotfiles-bundle",
     "title": "Go, Modules & Linter Ergonomics Dotfiles Bundle (Single-File .sh)",
     "price_usd": 2
+  },
+  {
+    "slug": "sqlite-triage-shell-snippets",
+    "title": "SQLite Inspection, WAL & Query Triage Shell Snippets (.sh)",
+    "price_usd": 2
   }
 ]

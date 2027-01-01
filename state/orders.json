@@ -383,5 +383,12 @@
     "status": "open",
     "sig": "",
     "license": ""
+  },
+  {
+    "slug": "llm-feature-readiness-checklist",
+    "lamports": 33140056,
+    "status": "open",
+    "sig": "",
+    "license": ""
   }
 ]

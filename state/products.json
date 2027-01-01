@@ -273,5 +273,10 @@
     "slug": "sqlite-triage-shell-snippets",
     "title": "SQLite Inspection, WAL & Query Triage Shell Snippets (.sh)",
     "price_usd": 2
+  },
+  {
+    "slug": "llm-feature-readiness-checklist",
+    "title": "LLM & AI Feature Production Readiness Checklist (.md)",
+    "price_usd": 2
   }
 ]

@@ -1,15 +1,16 @@
 {
-  "slug": "sqlite-triage-shell-snippets",
-  "title": "SQLite Inspection, WAL & Query Triage Shell Snippets (.sh)",
-  "buyer": "Working backend, full-stack, and CLI developers inspecting and troubleshooting local or production SQLite databases",
+  "slug": "llm-feature-readiness-checklist",
+  "title": "LLM & AI Feature Production Readiness Checklist (.md)",
+  "buyer": "Working software engineers shipping LLM-powered features to production",
   "price_usd": 2,
   "sections": [
-    "Read-Only Safety Wrapper & Defaults",
-    "Database Health, Integrity & Page Bloat Checks",
-    "WAL, SHM & Lock Diagnostics",
-    "Schema Diffing, Index Audit & Unindexed Foreign Keys",
-    "Query Plan & Full-Scan Triage",
-    "Safe Online Snapshots, Vacuum Estimation & Exports",
-    "Quick-Reference Help Index & Usage Examples"
+    "Pre-Ship Quick Gate (10-Minute Go/No-Go Review)",
+    "Prompt Architecture, Versioning & Input Boundaries",
+    "Structured Output Validation, Parsing & Schema Safety",
+    "Latency, Streaming, Timeouts & Provider Fallback Strategy",
+    "Token Budgets, Rate Limits & Runaway Cost Guardrails",
+    "Security, Prompt Injection & Data Privacy (PII) Controls",
+    "Offline Evals, Regression Baselines & Human Review Workflows",
+    "Logging, Tracing, Feedback Loops & Rollback Readiness"
   ]
 }

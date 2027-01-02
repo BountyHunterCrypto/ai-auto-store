@@ -54,5 +54,6 @@
   "requests-to-httpx-migration-script": "",
   "go-dev-ergonomics-dotfiles-bundle": "",
   "sqlite-triage-shell-snippets": "",
-  "llm-feature-readiness-checklist": ""
+  "llm-feature-readiness-checklist": "",
+  "power-user-direnvrc-config": ""
 }

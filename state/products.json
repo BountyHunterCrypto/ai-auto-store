@@ -278,5 +278,10 @@
     "slug": "llm-feature-readiness-checklist",
     "title": "LLM & AI Feature Production Readiness Checklist (.md)",
     "price_usd": 2
+  },
+  {
+    "slug": "power-user-direnvrc-config",
+    "title": "Power-User direnv Config (~/.config/direnv/direnvrc)",
+    "price_usd": 2
   }
 ]

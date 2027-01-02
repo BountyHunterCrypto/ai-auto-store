@@ -390,5 +390,12 @@
     "status": "open",
     "sig": "",
     "license": ""
+  },
+  {
+    "slug": "power-user-direnvrc-config",
+    "lamports": 34704057,
+    "status": "open",
+    "sig": "",
+    "license": ""
   }
 ]
